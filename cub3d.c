@@ -1,0 +1,68 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
+/*   Updated: 2025/09/26 02:47:50 by tamounir         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+void	init_struct(t_map *map_parser)
+{
+	int	i;
+
+	i = 0;
+	while (i < 4)
+	{
+		map_parser->textures_path[i] = NULL;
+		i++;
+	}
+	map_parser->map_cont = NULL;
+}
+
+int	check_map_arg(int ac, char **av)
+{
+	int	i;
+	int	fd;
+
+	i = 0;
+	if (ac != 2)
+	{
+		ft_putstr_fd("Error\nWrong parametres, try <", 2);
+		ft_putstr_fd(av[0], 2);
+		ft_putstr_fd(" map.cub>", 2);
+		return (1);
+	}
+	while (av[1][i])
+		i++;
+	if (ft_strncmp(".cub", &av[1][ft_strlen(av[1]) - 4], 4))
+	{
+		ft_putstr_fd("Error\nInvalid map extantion '.cub'", 2);
+		return (1);
+	}
+	fd = open(av[1], O_RDONLY);
+	if (fd < 0)
+	{
+		perror(av[1]);
+		return (-1);
+	}
+	return (0);
+}
+
+int	main(int ac, char **av)
+{
+	t_game	game;
+	t_map	map_parser;
+
+	if (check_map_arg(ac, av))
+		exit(1);
+	init_struct(&map_parser);
+	if (map_check(&map_parser, av[1]))
+		exit(1);
+	return (0);
+}

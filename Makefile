@@ -1,0 +1,47 @@
+NAME    = cub3D
+
+GCC     = gcc
+CFLAGS  = -Wall  #-Wextra -Werror 
+
+AR      = ar -rc
+
+LIBFT   = libft/libft.a
+GNL     = get_next_line/libgnl.a
+MLX_A   = mlx/libmlx.a
+
+Headers = cub3d.h get_next_line.h libft/libft.h
+
+SRCS    = cub3d.c parsing/check_textures.c
+OBJS    = $(SRCS:.c=.o)
+
+MLX_FLAGS = -lXext -lX11
+
+all: $(NAME)
+
+$(NAME): $(OBJS) $(LIBFT) $(GNL) $(MLX_A)
+	$(GCC) $(CFLAGS) $(OBJS) $(LIBFT) $(GNL) $(MLX_A) $(MLX_FLAGS) -o $(NAME)
+
+%.o: %.c ${Headers}
+	$(GCC) $(CFLAGS) -c $< -o $@
+
+$(LIBFT):
+	$(MAKE) -C libft
+
+$(GNL):
+	$(MAKE) -C get_next_line
+
+$(MLX_A):
+	$(MAKE) -C mlx
+
+clean:
+	rm -f $(OBJS)
+	$(MAKE) -C libft clean
+	$(MAKE) -C get_next_line clean
+	$(MAKE) -C mlx clean
+
+fclean: clean
+	rm -f $(NAME)
+	$(MAKE) -C libft fclean
+	$(MAKE) -C get_next_line fclean
+
+re: fclean all
