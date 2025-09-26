@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 02:47:50 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/26 05:19:00 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,10 @@ void	init_struct(t_map *map_parser)
 {
 	int	i;
 
-	i = 0;
-	while (i < 4)
-	{
+	i = -1;
+	while (++i < 4)
 		map_parser->textures_path[i] = NULL;
-		i++;
-	}
+	i = -1;
 	map_parser->map_cont = NULL;
 }
 

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 02:52:46 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/26 05:22:03 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ typedef struct s_game{
 typedef struct s_map{
 	char	*textures_path[4];
 	char	**map_cont;
+	int		floor_color[3];
+	int		ceiling_color[3];
 }	t_map;
 
 
@@ -42,5 +44,6 @@ typedef struct s_map{
 
 
 int	map_check(t_map *map_parser, char *file);
+int check_rgb(t_map *map_parser);
 
 #endif

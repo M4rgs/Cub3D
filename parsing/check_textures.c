@@ -6,13 +6,13 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 02:53:06 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/26 04:56:02 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-int	check_saved_textures(int j, t_map *map_parser)
+int	check_saved_textures(int numberOfTextures, t_map *map_parser)
 {
 	int	fd;
 	int	i;
@@ -20,7 +20,7 @@ int	check_saved_textures(int j, t_map *map_parser)
 	i = -1;
 	while (++i < 4)
 	{
-		if (!map_parser->textures_path[i] || j != 4)
+		if (!map_parser->textures_path[i] || numberOfTextures != 4)
 			return (ft_putstr_fd("Error\nWrong number of textures\n", 2), 1);
 	}
 	i = -1;
@@ -34,11 +34,11 @@ int	check_saved_textures(int j, t_map *map_parser)
 	return (0);
 }
 
-void	save_texture(char **dest, char *line, const char *jiha)
+void	save_texture(char **dest, char *line, const char *cont)
 {
 	char *tmp;
 
-	if (ft_strncmp(line, jiha, 3) == 0 && !*dest)
+	if (ft_strncmp(line, cont, 3) == 0 && !*dest)
 	{
 		tmp = ft_substr(line, 3, ft_strlen(line) - 3);
 		*dest = ft_strtrim(tmp, " \t\n");
@@ -122,7 +122,10 @@ int	map_check(t_map *map_parser, char *file)
 		return (1);
 	if (load_lines(map_parser, file, nlines))
 		return (1);
-	check_textures(map_parser);
+	if (check_textures(map_parser))
+		return (1);
+	if (check_rgb(map_parser))
+		return (1);
 	return (0);
 }
 

@@ -11,7 +11,7 @@ MLX_A   = mlx/libmlx.a
 
 Headers = cub3d.h get_next_line.h libft/libft.h
 
-SRCS    = cub3d.c parsing/check_textures.c
+SRCS    = cub3d.c parsing/check_textures.c parsing/check_colors.c
 OBJS    = $(SRCS:.c=.o)
 
 MLX_FLAGS = -lXext -lX11
