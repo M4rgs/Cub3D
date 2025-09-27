@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 05:22:03 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 02:25:21 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,13 +37,28 @@ typedef struct s_map{
 	char	**map_cont;
 	int		floor_color[3];
 	int		ceiling_color[3];
+	int		width;
+	char	**map;
 }	t_map;
 
+typedef struct s_player{
+	int		x;
+	int		y;
+}	t_player;
 
 
 
 
-int	map_check(t_map *map_parser, char *file);
-int check_rgb(t_map *map_parser);
 
+int		map_check(t_map *map_parser, char *file);
+int 	check_rgb(t_map *map_parser);
+int		check_map_format(t_map *map_parser);
+int		copy_map(t_map *map_parser, int index);
+void	get_max_len(t_map *map_parser);
+char    *expand_and_pad(char *src, int width);
+
+
+
+void	free_split(char **split);
+void    ft_free_argus(t_map *map_parser);
 #endif

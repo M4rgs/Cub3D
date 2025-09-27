@@ -6,11 +6,11 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 04:56:02 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 01:00:20 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 int	check_saved_textures(int numberOfTextures, t_map *map_parser)
 {
@@ -95,6 +95,7 @@ static int	load_lines(t_map *map_parser, char *file, int nlines)
 	int   fd;
 	int   i;
 	char *line;
+	char	*trim;
 
 	fd = open(file, O_RDONLY);
 	if (fd < 0)
@@ -102,8 +103,10 @@ static int	load_lines(t_map *map_parser, char *file, int nlines)
 	i = 0;
 	while ((line = get_next_line(fd)))
 	{
-		map_parser->map_cont[i++] = ft_strdup(line);
+		trim = ft_strtrim(line, "\n");
+		map_parser->map_cont[i++] = ft_strdup(trim);
 		free(line);
+		free(trim);
 	}
 	map_parser->map_cont[i] = NULL;
 	close(fd);
@@ -125,6 +128,8 @@ int	map_check(t_map *map_parser, char *file)
 	if (check_textures(map_parser))
 		return (1);
 	if (check_rgb(map_parser))
+		return (1);
+	if (check_map_format(map_parser))
 		return (1);
 	return (0);
 }

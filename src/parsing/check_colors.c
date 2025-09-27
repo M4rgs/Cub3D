@@ -6,11 +6,11 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 04:54:03 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 06:07:59 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 00:38:41 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d.h"
+#include "../../cub3d.h"
 
 void	free_split(char **split)
 {
@@ -86,15 +86,15 @@ int check_rgb(t_map *map_parser)
 	j = 0;
 	while (map_parser->map_cont && map_parser->map_cont[++i])
 	{
-		trim = ft_strtrim(map_parser->map_cont[i], " \t\n");
+		trim = ft_strtrim(map_parser->map_cont[i], " \t");
 		if (!ft_strncmp(trim, "F ", 2))
         {
-            if (check_rgp(&j, trim, map_parser, "F \t\n"))
+            if (check_rgp(&j, trim, map_parser, "F \t"))
                 return (ft_putstr_fd("Error\nWrong RGB colors format\n", 2), 1);
         }
         if (!ft_strncmp(trim, "C ", 2))
         {
-            if (check_rgp(&j, trim, map_parser, "C \t\n"))
+            if (check_rgp(&j, trim, map_parser, "C \t"))
                 return (ft_putstr_fd("Error\nWrong RGB colors format\n", 2), 1);
         }
         free(trim);
