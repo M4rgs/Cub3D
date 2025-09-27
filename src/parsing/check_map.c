@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:21:16 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:28:00 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	new_squere_map(t_map *map_parser, int number_of_rows)
 	return (0);
 }
 
-int	find_player(t_map *map_parser, t_player *player)
+int	find_player(t_map *map_parser)
 {
 	int	i;
 	int	j;
@@ -81,8 +81,8 @@ int	find_player(t_map *map_parser, t_player *player)
 			if (map_parser->map[i][j] == 'N' || map_parser->map[i][j] == 'S'
 				||map_parser->map[i][j] == 'E' || map_parser->map[i][j] == 'W')
 			{
-				player->x = j;
-				player->y = i;
+				map_parser->player_x = j;
+				map_parser->player_y = i;
 				co++;
 			}
 			j++;
@@ -120,7 +120,6 @@ int	check_map_format(t_map *map_parser)
 {
 	int			start_index;
 	int			number_of_rows;
-	t_player	player;
 	char		**test_map;
 
 	start_index = 0;
@@ -133,7 +132,7 @@ int	check_map_format(t_map *map_parser)
 		return (ft_putstr_fd("Error\nInvalid map chars\n", 2), 1);
 	if (new_squere_map(map_parser, number_of_rows))
 		return (ft_putstr_fd("Error\nHeap Problem\n", 2), 1);
-	if (find_player(map_parser, &player))
+	if (find_player(map_parser))
 		return (ft_putstr_fd("Error\nPlayer Problem\n", 2), 1);
 	test_map = test_map_create(map_parser->map, number_of_rows);
 	if (check_open_wall(test_map))

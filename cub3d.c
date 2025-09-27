@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:23:55 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:37:20 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,18 +52,37 @@ int	check_map_arg(int ac, char **av)
 	return (0);
 }
 
+int	init_mlx(t_map *map_parser, t_game *game)
+{
+	game->mlx = mlx_init();
+	if (!game->mlx)
+		return (ft_putstr_fd("Error\nMlx initialize faild !\n", 2), 1);
+	game->window = mlx_new_window(game->mlx, 1280, 720, "cub3D");
+	if (!game->window)
+		return (mlx_destroy_display(game->mlx), \
+			ft_putstr_fd("Error\nFailed loading window !\n", 2), 1);
+	return (0);
+}
+
+int	close_game(t_game *game)
+{
+	exit(0);
+	return (0);
+}
+
 int	main(int ac, char **av)
 {
 	t_map	map_parser;
+	t_game	game;
 
 	if (check_map_arg(ac, av))
 		return (1);
 	init_struct(&map_parser);
 	if (map_check(&map_parser, av[1]))
-	{
-		ft_free_argus(&map_parser);
+		return (ft_free_argus(&map_parser), 1);
+	if (init_mlx(&map_parser, &game))
 		return (1);
-	}
+	mlx_hook(game.window, 17, 0, close_game, &map_parser);
 	ft_free_argus(&map_parser);
 	return (0);
 }
