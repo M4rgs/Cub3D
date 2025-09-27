@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:37:20 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 05:34:37 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,33 @@ int	check_map_arg(int ac, char **av)
 	return (0);
 }
 
-int	init_mlx(t_map *map_parser, t_game *game)
+int	xpm_init(t_game *game)
 {
+	int	i;
+
+	i = 0;
+	while (i < 4)
+	{
+		game->texture[i].img = mlx_xpm_file_to_image(game->mlx,
+				game->mapc->textures_path[i], &game->texture[i].width,
+				&game->texture[i].height);
+		if (!game->texture[i].img)
+			return (1);
+		game->texture[i].d_addr = mlx_get_data_addr(game->texture[i].img,
+				&game->texture[i].bits_per_pixel, &game->texture[i].size_len,
+				&game->texture[i].endian);
+		i++;
+	}
+	return (0);
+}
+
+int	init_mlx(t_map *map_parser, t_game *game, t_text *textures)
+{
+	game->mapc = map_parser;
+	textures = malloc(sizeof(t_text) * 4);
+	if (!textures)
+		return (1);
+	game->texture = textures;
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (ft_putstr_fd("Error\nMlx initialize faild !\n", 2), 1);
@@ -61,12 +86,11 @@ int	init_mlx(t_map *map_parser, t_game *game)
 	if (!game->window)
 		return (mlx_destroy_display(game->mlx), \
 			ft_putstr_fd("Error\nFailed loading window !\n", 2), 1);
-	return (0);
-}
-
-int	close_game(t_game *game)
-{
-	exit(0);
+	if (xpm_init(game))
+		return (1);
+	game->img = mlx_new_image(game->mlx, 1200, 720);
+	game->d_addr = mlx_get_data_addr(game->img, &game->bits_per_pixel,
+			&game->size_len, &game->endian);
 	return (0);
 }
 
@@ -74,15 +98,16 @@ int	main(int ac, char **av)
 {
 	t_map	map_parser;
 	t_game	game;
+	t_text	textures;
 
 	if (check_map_arg(ac, av))
 		return (1);
 	init_struct(&map_parser);
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
-	if (init_mlx(&map_parser, &game))
-		return (1);
-	mlx_hook(game.window, 17, 0, close_game, &map_parser);
+	if (init_mlx(&map_parser, &game, &textures))
+		return (ft_free_argus(&map_parser), 1);
+	//mlx_loop(game.mlx);
 	ft_free_argus(&map_parser);
 	return (0);
 }

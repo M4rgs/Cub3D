@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:27:26 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 05:31:08 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,6 @@
 # define WEAST 2
 # define EAST 3
 
-typedef struct s_game{
-	void	*mlx;
-	char	**map;
-	void	*window;
-}	t_game;
-
 typedef struct s_map{
 	char	*textures_path[4];
 	char	**map_cont;
@@ -43,6 +37,28 @@ typedef struct s_map{
 	int		player_y;
 }	t_map;
 
+typedef struct s_text{
+	char	*d_addr;
+	void	*img;
+	int		width;
+	int		height;
+	int		bits_per_pixel;
+	int		size_len;
+	int		endian;
+}	t_text;
+
+typedef struct s_game{
+	void	*mlx;
+	char	**map;
+	char	*d_addr;
+	void	*window;
+	void	*img;
+	int		bits_per_pixel;
+	int		size_len;
+	int		endian;
+	t_text	*texture;
+	t_map	*mapc;
+}	t_game;
 
 int		map_check(t_map *map_parser, char *file);
 int		check_rgb(t_map *map_parser);

@@ -1,7 +1,7 @@
 NAME    = cub3D
 
-GCC     = gcc
-CFLAGS  = -Wall #-Wextra -Werror 
+GCC     = cc
+CFLAGS  = -Wall  #-Wextra -Werror 
 
 AR      = ar -rc
 
