@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/27 20:55:52 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 05:33:00 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:23:08 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int		ft_isalnum(int c);
 int		ft_isascii(int c);
 int		ft_isprint(int c);
 int		ft_tolower(int c);
-int	    ft_isspace(const char c);
+int		ft_isspace(const char c);
 int		ft_toupper(int c);
 int		ft_atoi(const char *str);
 void	ft_striteri(char *s, void (*f)(unsigned int, char*));

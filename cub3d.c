@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 02:35:56 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:23:55 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,16 +54,15 @@ int	check_map_arg(int ac, char **av)
 
 int	main(int ac, char **av)
 {
-	t_game	game;
 	t_map	map_parser;
 
 	if (check_map_arg(ac, av))
-		exit(1);
+		return (1);
 	init_struct(&map_parser);
 	if (map_check(&map_parser, av[1]))
 	{
 		ft_free_argus(&map_parser);
-		exit(1);
+		return (1);
 	}
 	ft_free_argus(&map_parser);
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 02:25:21 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:22:27 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,19 +46,16 @@ typedef struct s_player{
 	int		y;
 }	t_player;
 
-
-
-
-
 int		map_check(t_map *map_parser, char *file);
-int 	check_rgb(t_map *map_parser);
+int		check_rgb(t_map *map_parser);
 int		check_map_format(t_map *map_parser);
 int		copy_map(t_map *map_parser, int index);
 void	get_max_len(t_map *map_parser);
-char    *expand_and_pad(char *src, int width);
-
-
-
+char	*expand_and_pad(char *src, int width);
+int		wall_checker(char **arr, int y, int x);
+int		get_start_index(t_map *map_parser, int *start_index);
+char	**test_map_create(char **array, int rows);
+int		count_file_lines(char *file);
 void	free_split(char **split);
-void    ft_free_argus(t_map *map_parser);
+void	ft_free_argus(t_map *map_parser);
 #endif

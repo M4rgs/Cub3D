@@ -6,41 +6,13 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 02:32:15 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/09/27 04:21:16 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
-int	get_start_index(t_map* map_parser, int *start_index)
-{
-	int		i;
-	char	*trim;
-
-	i = 0;
-	while (map_parser->map_cont && map_parser->map_cont[i])
-	{
-		trim = ft_strtrim(map_parser->map_cont[i], " \t");
-		if (!ft_strncmp(trim, "NO ", 3) || !ft_strncmp(trim, "SO ", 3)
-			|| !ft_strncmp(trim, "WE ", 3) || !ft_strncmp(trim, "EA ", 3)
-			|| !ft_strncmp(trim, "F ", 2) || !ft_strncmp(trim, "C ", 2)
-			|| !ft_strncmp(trim, "\n", 1) || !trim[0])
-			*start_index = i;
-		else
-		{
-			free(trim);
-			break;
-		}
-		free(trim);
-		i++;
-	}
-	i = ++*(start_index);
-	while (map_parser->map_cont && map_parser->map_cont[i])
-		i++;
-	return (i - *start_index);
-}
-
-int	check_map_char(t_map* map_parser)
+int	check_map_char(t_map *map_parser)
 {
 	int	j;
 	int	i;
@@ -53,10 +25,11 @@ int	check_map_char(t_map* map_parser)
 		{
 			if (map_parser->map[i][j] != '1' && map_parser->map[i][j] != '0'
 				&& map_parser->map[i][j] != '2'
-				&& !ft_isspace(map_parser->map[i][j]) && map_parser->map[i][j] != 'N'
+				&& !ft_isspace(map_parser->map[i][j]) \
+					&& map_parser->map[i][j] != 'N'
 				&& map_parser->map[i][j] != 'W' && map_parser->map[i][j] != 'S'
 				&& map_parser->map[i][j] != 'E')
-					return (1);
+				return (1);
 			j++;
 		}
 		i++;
@@ -64,29 +37,29 @@ int	check_map_char(t_map* map_parser)
 	return (0);
 }
 
-int    new_squere_map(t_map *map_parser, int number_of_rows)
+int	new_squere_map(t_map *map_parser, int number_of_rows)
 {
-    int     i;
-    char    **tmp;
+	int		i;
+	char	**tmp;
 
 	get_max_len(map_parser);
-    tmp = malloc(sizeof(char *) * (number_of_rows + 1));
-    if (!tmp)
-        return (1);
-    i = 0;
-    while (map_parser->map && map_parser->map[i])
-    {
-        tmp[i] = expand_and_pad(map_parser->map[i], map_parser->width);
-        if (!tmp[i])
-        {
-            while (--i >= 0)
-                free(tmp[i]);
-            free(tmp);
-            return (1);
-        }
-        i++;
-    }
-    tmp[i] = NULL;
+	tmp = malloc(sizeof(char *) * (number_of_rows + 1));
+	if (!tmp)
+		return (1);
+	i = 0;
+	while (map_parser->map && map_parser->map[i])
+	{
+		tmp[i] = expand_and_pad(map_parser->map[i], map_parser->width);
+		if (!tmp[i])
+		{
+			while (--i >= 0)
+				free(tmp[i]);
+			free(tmp);
+			return (1);
+		}
+		i++;
+	}
+	tmp[i] = NULL;
 	free_split(map_parser->map);
 	map_parser->map = tmp;
 	return (0);
@@ -107,11 +80,11 @@ int	find_player(t_map *map_parser, t_player *player)
 		{
 			if (map_parser->map[i][j] == 'N' || map_parser->map[i][j] == 'S'
 				||map_parser->map[i][j] == 'E' || map_parser->map[i][j] == 'W')
-				{
-					player->x = i;
-					player->y = j;
-					co++;
-				}
+			{
+				player->x = j;
+				player->y = i;
+				co++;
+			}
 			j++;
 		}
 		i++;
@@ -122,11 +95,33 @@ int	find_player(t_map *map_parser, t_player *player)
 		return (0);
 }
 
+int	check_open_wall(char **test_map)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (test_map[i])
+	{
+		j = 0;
+		while (test_map[i][j])
+		{
+			if (test_map[i][j] == '0' && wall_checker(test_map, i, j))
+				return (free_split(test_map), 1);
+			j++;
+		}
+		i++;
+	}
+	free_split(test_map);
+	return (0);
+}
+
 int	check_map_format(t_map *map_parser)
 {
 	int			start_index;
 	int			number_of_rows;
 	t_player	player;
+	char		**test_map;
 
 	start_index = 0;
 	number_of_rows = get_start_index(map_parser, &start_index);
@@ -140,6 +135,8 @@ int	check_map_format(t_map *map_parser)
 		return (ft_putstr_fd("Error\nHeap Problem\n", 2), 1);
 	if (find_player(map_parser, &player))
 		return (ft_putstr_fd("Error\nPlayer Problem\n", 2), 1);
+	test_map = test_map_create(map_parser->map, number_of_rows);
+	if (check_open_wall(test_map))
+		return (ft_putstr_fd("Error\nWalls are open\n", 2), 1);
 	return (0);
 }
-

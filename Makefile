@@ -15,7 +15,8 @@ SRCS    = cub3d.c \
 			src/parsing/check_textures.c\
 			 src/parsing/check_colors.c \
 			 src/parsing/check_map.c \
-			 src/utils/parsing_utils.c
+			 src/utils/parsing_utils1.c \
+			 src/utils/parsing_utils2.c
 
 
 OBJS    = $(SRCS:.c=.o)
