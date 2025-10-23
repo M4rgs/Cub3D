@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:53:57 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:10:18 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/23 13:48:03 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,16 +28,16 @@ void	ft_free_argus(t_map *map_parser)
 		free(map_parser->map_cont);
 	}
 	i = 0;
-	if (map_parser->map)
-	{
-		while (map_parser->map && map_parser->map[i])
-		{
-			free(map_parser->map[i]);
-			map_parser->map[i] = NULL;
-			i++;
-		}
-		free(map_parser->map);
-	}
+	// if (map_parser->map)
+	// {
+	// 	while (map_parser->map && map_parser->map[i])
+	// 	{
+	// 		free(map_parser->map[i]);
+	// 		map_parser->map[i] = NULL;
+	// 		i++;
+	// 	}
+	// 	free(map_parser->map);
+	// }
 	if (map_parser->textures_path[NORTH])
 		free(map_parser->textures_path[NORTH]);
 	if (map_parser->textures_path[SOUTH])

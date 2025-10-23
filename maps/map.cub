@@ -3,7 +3,7 @@ SO textures/mossy.xpm
 WE textures/colorstone.xpm
 EA textures/redbrick.xpm
 
-F 220,100,0
+F 220,100,0,
 C 225,30,0
 
 

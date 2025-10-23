@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/01 00:14:26 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/26 06:01:00 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/23 13:47:27 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ char	**ft_split(const char *s, char c)
 	size_t	count;
 
 	if (!s)
+		return (NULL);
+	if (s[ft_strlen(s) - 1] == c)
 		return (NULL);
 	count = count_words(s, c);
 	result = (char **)malloc(sizeof(char *) * (count + 1));

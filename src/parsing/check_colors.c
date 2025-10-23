@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 04:54:03 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:13:36 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/23 13:47:07 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ int	check_rgp(int *counRgb, char *line, t_map *map_parser, char *cont)
 
 	trim = ft_strtrim(line, cont);
 	splitted = ft_split(trim, ',');
+	if (!splitted)
+		return (1);
 	i = 0;
 	free(trim);
 	if (check_rgbdigits(splitted))
