@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 05:31:08 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/23 05:17:18 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,42 @@
 # include <stdio.h>
 # include <fcntl.h>
 
+# define SCREEN_WIDTH 640
+# define SCREEN_HEIGHT 480
+
 # define NORTH 0
 # define SOUTH 1
 # define WEAST 2
 # define EAST 3
+
+typedef struct s_player
+{
+    double posx;
+    double posy;
+    double dir_x;
+    double dir_y;
+    double plane_x;
+    double plane_y;
+} t_player;
+
+typedef struct s_ray
+{
+    double cameraX;
+    double rayDirX;
+    double rayDirY;
+    int mapX;
+    int mapY;
+    double deltaDistX;
+    double deltaDistY;
+    double sideDistX;
+    double sideDistY;
+    int stepX;
+    int stepY;
+    int hit;
+    int side;
+    double perpWallDist;
+}   t_ray;
+
 
 typedef struct s_map{
 	char	*textures_path[4];
@@ -56,6 +88,8 @@ typedef struct s_game{
 	int		bits_per_pixel;
 	int		size_len;
 	int		endian;
+	t_ray	ray;
+	t_player	player;
 	t_text	*texture;
 	t_map	*mapc;
 }	t_game;
@@ -72,4 +106,6 @@ char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
+void init_player(t_game *game, char orientation);
+
 #endif

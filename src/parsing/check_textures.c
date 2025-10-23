@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_textures.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:19:07 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/23 01:35:09 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ static int	load_lines(t_map *map_parser, char *file, int nlines)
 	char	*line;
 	char	*trim;
 
+	(void)nlines;
 	fd = open(file, O_RDONLY);
 	if (fd < 0)
 		return (1);
