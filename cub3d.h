@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/23 05:17:18 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/10/24 05:25:10 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,6 @@ char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
-void init_player(t_game *game, char orientation);
+void    raycasting(t_game *game);
 
 #endif
