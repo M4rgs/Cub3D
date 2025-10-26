@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 05:31:08 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/27 00:10:40 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_map{
 	char	**map;
 	int		player_x;
 	int		player_y;
+	char	player_orientation;
 }	t_map;
 
 typedef struct s_text{

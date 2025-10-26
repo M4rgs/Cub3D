@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:28:00 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/27 00:10:48 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ int	find_player(t_map *map_parser)
 			{
 				map_parser->player_x = j;
 				map_parser->player_y = i;
+				map_parser->player_orientation = map_parser->map[i][j];
 				co++;
 			}
 			j++;
