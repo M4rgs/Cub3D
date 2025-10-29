@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 01:54:08 by gzafer            #+#    #+#             */
-/*   Updated: 2025/10/24 05:39:10 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/10/24 06:00:59 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,6 +147,17 @@ void    check_side(t_game *game, t_ray *r)
         r->perpWallDist = (r->sideDistY - r->deltaDistY);
 }
 
+void    wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw)
+{
+    *height = (int)(SCREEN_HEIGHT / r.perpWallDist);
+    *startdraw = -*height / 2 + SCREEN_HEIGHT / 2;
+    if (*startdraw < 0)
+        *startdraw = 0;
+    *enddraw = *height / 2 + SCREEN_HEIGHT / 2;
+    if (*enddraw >= SCREEN_HEIGHT)
+        *enddraw = SCREEN_HEIGHT - 1;
+}
+
 void    raycasting(t_game *game)
 {
     int x;
@@ -157,19 +168,15 @@ void    raycasting(t_game *game)
     
     if (!game)
         return ;
+    if (!init_player(game, game->mapc->player_orientation))
+        return ;
     x = 0;
     while (x < SCREEN_WIDTH)
     {
         initialize_ray(game, &r, x);
         check_hit(game, &r);
         check_side(game, &r);
-        height = (int)(SCREEN_HEIGHT / r.perpWallDist);
-        startdraw = -height / 2 + SCREEN_HEIGHT / 2;
-        if (startdraw < 0)
-            startdraw = 0;
-        enddraw = height / 2 + SCREEN_HEIGHT / 2;
-        if (enddraw >= SCREEN_HEIGHT)
-            enddraw = SCREEN_HEIGHT - 1;
+        wall_dimensions(r, &height, &startdraw, &enddraw);
         x++;
     }
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 05:34:37 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/10/29 02:47:24 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ int	main(int ac, char **av)
 		return (ft_free_argus(&map_parser), 1);
 	if (init_mlx(&map_parser, &game, &textures))
 		return (ft_free_argus(&map_parser), 1);
-	//mlx_loop(game.mlx);
+	mlx_loop(game.mlx);
 	ft_free_argus(&map_parser);
 	return (0);
 }

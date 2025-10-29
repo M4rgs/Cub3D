@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/24 05:25:10 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/10/24 05:49:19 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_map{
 	char	**map;
 	int		player_x;
 	int		player_y;
+	char    player_orientation; //should be added
 }	t_map;
 
 typedef struct s_text{
