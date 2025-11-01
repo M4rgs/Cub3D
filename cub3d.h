@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/24 05:49:19 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/01 11:33:31 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <unistd.h>
 # include <stdio.h>
 # include <fcntl.h>
+# include <math.h>
 
 # define SCREEN_WIDTH 640
 # define SCREEN_HEIGHT 480
@@ -29,6 +30,13 @@
 # define WEAST 2
 # define EAST 3
 
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_ESC 65307
+
+
 typedef struct s_player
 {
     double posx;
@@ -37,6 +45,8 @@ typedef struct s_player
     double dir_y;
     double plane_x;
     double plane_y;
+	double	move_speed;
+	double	rot_speed;
 } t_player;
 
 typedef struct s_ray
@@ -67,7 +77,7 @@ typedef struct s_map{
 	char	**map;
 	int		player_x;
 	int		player_y;
-	char    player_orientation; //should be added
+	char    player_orientation;
 }	t_map;
 
 typedef struct s_text{
@@ -108,5 +118,6 @@ int		count_file_lines(char *file);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
 void    raycasting(t_game *game);
+int		init_player(t_game *game, char orientation);
 
 #endif

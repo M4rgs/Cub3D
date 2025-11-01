@@ -6,13 +6,13 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 01:54:08 by gzafer            #+#    #+#             */
-/*   Updated: 2025/10/24 06:00:59 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/01 11:33:51 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
-int    init_player2(t_game *game, char orientation)
+int init_player2(t_game *game, char orientation)
 {
     if (!game)
         return (0);
@@ -31,16 +31,24 @@ int    init_player2(t_game *game, char orientation)
         game->player.plane_y = -0.66;
     }
     else
+    {
+        game->player.dir_x = 0;
+        game->player.dir_y = 1;
+        game->player.plane_x = -0.66;
+        game->player.plane_y = 0;
         return (0);
-    return (1);
+    }
+    return 1;
 }
 
 int init_player(t_game *game, char orientation)
 {
-    if (!game)
-        return (0);
+    if (!game || !game->mapc)
+        return 0;
     game->player.posx = game->mapc->player_x + 0.5;
     game->player.posy = game->mapc->player_y + 0.5;
+    game->player.move_speed = 0.1;
+    game->player.rot_speed = 0.05;
     if (orientation == 'N')
     {
         game->player.dir_x = 0;
@@ -55,12 +63,15 @@ int init_player(t_game *game, char orientation)
         game->player.plane_x = -0.66;
         game->player.plane_y = 0;
     }
-    else
-        return (init_player2(game, orientation));
+    else if (!init_player2(game, orientation))
+    {
+        printf("Warning: player orientation not recognized, using default S\n");
+    }
     return (1);
 }
 
-void    check_raydirX(t_game *game, t_ray *r)
+
+void    init_dda(t_game *game, t_ray *r)
 {
     if (!game || !r)
         return ;
@@ -74,12 +85,6 @@ void    check_raydirX(t_game *game, t_ray *r)
         r->stepX = 1;
         r->sideDistX = (r->mapX + 1.0 - game->player.posx) * r->deltaDistX;
     }
-}
-
-void    check_raydirY(t_game *game, t_ray *r)
-{
-    if (!game || !r)
-        return ;
     if (r->rayDirY < 0)
     {
         r->stepY = -1;
@@ -91,6 +96,7 @@ void    check_raydirY(t_game *game, t_ray *r)
         r->sideDistY = (r->mapY + 1.0 - game->player.posy) * r->deltaDistY;
     }
 }
+
 
 void    initialize_ray(t_game *game, t_ray *r, int x)
 {
@@ -109,8 +115,7 @@ void    initialize_ray(t_game *game, t_ray *r, int x)
         r->deltaDistY = 1e30;
     else
         r->deltaDistY = fabs(1 / r->rayDirY);
-    check_raydirX(game, r);
-    check_raydirY(game, r);
+    init_dda(game, r);
 }
 
 void    check_hit(t_game *game, t_ray *r)
@@ -132,6 +137,8 @@ void    check_hit(t_game *game, t_ray *r)
             r->mapY += r->stepY;
             r->side = 1;
         }
+        if (r->mapY < 0 || r->mapX < 0 || r->mapY >= game->mapc->width || r->mapX >= game->mapc->width)
+            break;
         if (game->mapc->map[r->mapY][r->mapX] == '1')
             r->hit = 1;
     }
@@ -145,6 +152,8 @@ void    check_side(t_game *game, t_ray *r)
         r->perpWallDist = (r->sideDistX - r->deltaDistX);
     else
         r->perpWallDist = (r->sideDistY - r->deltaDistY);
+    if (r->perpWallDist < 0.0001)
+        r->perpWallDist = 0.0001;
 }
 
 void    wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw)
@@ -158,6 +167,47 @@ void    wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw)
         *enddraw = SCREEN_HEIGHT - 1;
 }
 
+int	rgb_to_int(int rgb[3])
+{
+    if (!rgb)
+        return (0x000000);
+    return ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2]);
+}
+
+void    my_mlx_pixel_put(t_game *game, int x, int y, int color)
+{
+    char    *dst;
+
+    dst = game->d_addr + (y * game->size_len + x * (game->bits_per_pixel / 8));
+    *(unsigned int *)dst = color;
+}
+
+void    wall_drawing(t_game *game, t_ray r, int x, int startdraw, int enddraw)
+{
+    int y;
+    int ceiling_color;
+    int floor_color;
+    int wall_color;
+
+    ceiling_color = rgb_to_int(game->mapc->ceiling_color);
+    floor_color = rgb_to_int(game->mapc->floor_color);
+    if (r.side == 1)
+        wall_color = 0x3399FF;
+    else
+        wall_color = 0x0033CC;
+    y = 0;
+    while (y < SCREEN_HEIGHT)
+    {
+        if (y < startdraw)
+            my_mlx_pixel_put(game, x, y, ceiling_color);
+        else if (y < enddraw)
+            my_mlx_pixel_put(game, x, y, wall_color);
+        else
+            my_mlx_pixel_put(game, x, y, floor_color);
+        y++;
+    }
+}
+
 void    raycasting(t_game *game)
 {
     int x;
@@ -165,10 +215,8 @@ void    raycasting(t_game *game)
     int height;
     int startdraw;
     int enddraw;
-    
+
     if (!game)
-        return ;
-    if (!init_player(game, game->mapc->player_orientation))
         return ;
     x = 0;
     while (x < SCREEN_WIDTH)
@@ -177,6 +225,9 @@ void    raycasting(t_game *game)
         check_hit(game, &r);
         check_side(game, &r);
         wall_dimensions(r, &height, &startdraw, &enddraw);
+        wall_drawing(game, r, x, startdraw, enddraw);
         x++;
     }
+    mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
 }
+

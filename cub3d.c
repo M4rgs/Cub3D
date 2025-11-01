@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/29 02:47:24 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/01 19:09:53 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,42 +72,92 @@ int	xpm_init(t_game *game)
 	return (0);
 }
 
-int	init_mlx(t_map *map_parser, t_game *game, t_text *textures)
+int	init_mlx(t_map *map_parser, t_game *game)
 {
 	game->mapc = map_parser;
-	textures = malloc(sizeof(t_text) * 4);
-	if (!textures)
+	game->texture =  malloc(sizeof(t_text) * 4);
+	if (!game->texture)
 		return (1);
-	game->texture = textures;
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (ft_putstr_fd("Error\nMlx initialize faild !\n", 2), 1);
-	game->window = mlx_new_window(game->mlx, 1280, 720, "cub3D");
+	game->window = mlx_new_window(game->mlx, SCREEN_WIDTH, SCREEN_HEIGHT, "cub3D");
 	if (!game->window)
 		return (mlx_destroy_display(game->mlx), \
 			ft_putstr_fd("Error\nFailed loading window !\n", 2), 1);
 	if (xpm_init(game))
 		return (1);
-	game->img = mlx_new_image(game->mlx, 1200, 720);
+	game->img = mlx_new_image(game->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
 	game->d_addr = mlx_get_data_addr(game->img, &game->bits_per_pixel,
 			&game->size_len, &game->endian);
 	return (0);
 }
 
+void rotate_left(t_game *game)
+{
+    double old_dir_x;
+    double old_plane_x;
+
+	if (!game)
+		return;
+	old_dir_x = game->player.dir_x;
+	old_plane_x = game->player.plane_x;
+    game->player.dir_x = game->player.dir_x * cos(game->player.rot_speed) - game->player.dir_y * sin(game->player.rot_speed);
+    game->player.dir_y = old_dir_x * sin(game->player.rot_speed) + game->player.dir_y * cos(game->player.rot_speed);
+    game->player.plane_x = game->player.plane_x * cos(game->player.rot_speed) - game->player.plane_y * sin(game->player.rot_speed);
+    game->player.plane_y = old_plane_x * sin(game->player.rot_speed) + game->player.plane_y * cos(game->player.rot_speed);
+}
+
+void rotate_right(t_game *game)
+{
+    double old_dir_x;
+    double old_plane_x;
+
+	if (!game)
+		return;
+	old_dir_x = game->player.dir_x;
+	old_plane_x = game->player.plane_x;
+    game->player.dir_x = game->player.dir_x * cos(-game->player.rot_speed) - game->player.dir_y * sin(-game->player.rot_speed);
+    game->player.dir_y = old_dir_x * sin(-game->player.rot_speed) + game->player.dir_y * cos(-game->player.rot_speed);
+    game->player.plane_x = game->player.plane_x * cos(-game->player.rot_speed) - game->player.plane_y * sin(-game->player.rot_speed);
+    game->player.plane_y = old_plane_x * sin(-game->player.rot_speed) + game->player.plane_y * cos(-game->player.rot_speed);
+}
+
+int key_press(int keycode, t_game *game)
+{
+	if (!game)
+		return 0;
+    else if (keycode == KEY_A)
+        rotate_left(game);
+    else if (keycode == KEY_D)
+        rotate_right(game);
+	else if (keycode == KEY_ESC)
+        exit(0);
+	raycasting(game);
+    return 0;
+}
+
+
 int	main(int ac, char **av)
 {
 	t_map	map_parser;
 	t_game	game;
-	t_text	textures;
 
 	if (check_map_arg(ac, av))
 		return (1);
 	init_struct(&map_parser);
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
-	if (init_mlx(&map_parser, &game, &textures))
+	if (init_mlx(&map_parser, &game))
 		return (ft_free_argus(&map_parser), 1);
+	if (!init_player(&game, map_parser.player_orientation))
+		return (ft_free_argus(&map_parser), 1);
+	raycasting(&game);
+	mlx_put_image_to_window(game.mlx, game.window, game.img, 0, 0);
+	mlx_hook(game.window, 2, 1L<<0, key_press, &game);
 	mlx_loop(game.mlx);
 	ft_free_argus(&map_parser);
 	return (0);
 }
+
+

@@ -1,7 +1,7 @@
 NAME    = cub3D
 
 GCC     = cc
-CFLAGS  = -Wall -Wextra -Werror 
+CFLAGS  = -Wall -Wextra -Werror -lm -fsanitize=address -g3
 
 AR      = ar -rc
 
@@ -16,7 +16,8 @@ SRCS    = cub3d.c \
 			 src/parsing/check_colors.c \
 			 src/parsing/check_map.c \
 			 src/utils/parsing_utils1.c \
-			 src/utils/parsing_utils2.c
+			 src/utils/parsing_utils2.c \
+			 src/raycasting/raycasting.c
 
 
 OBJS    = $(SRCS:.c=.o)
