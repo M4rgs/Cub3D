@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 01:54:08 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/01 11:33:51 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/02 00:07:08 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,6 @@ int init_player2(t_game *game, char orientation)
         game->player.dir_y = 0;
         game->player.plane_x = 0;
         game->player.plane_y = -0.66;
-    }
-    else
-    {
-        game->player.dir_x = 0;
-        game->player.dir_y = 1;
-        game->player.plane_x = -0.66;
-        game->player.plane_y = 0;
-        return (0);
     }
     return 1;
 }
@@ -63,10 +55,8 @@ int init_player(t_game *game, char orientation)
         game->player.plane_x = -0.66;
         game->player.plane_y = 0;
     }
-    else if (!init_player2(game, orientation))
-    {
-        printf("Warning: player orientation not recognized, using default S\n");
-    }
+    else
+       return init_player2(game, orientation);
     return (1);
 }
 

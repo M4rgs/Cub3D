@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:28:00 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:05:58 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ int	check_map_char(t_map *map_parser)
 		while (map_parser->map[i][j])
 		{
 			if (map_parser->map[i][j] != '1' && map_parser->map[i][j] != '0'
-				&& map_parser->map[i][j] != '2'
 				&& !ft_isspace(map_parser->map[i][j]) \
 					&& map_parser->map[i][j] != 'N'
 				&& map_parser->map[i][j] != 'W' && map_parser->map[i][j] != 'S'
@@ -83,6 +82,7 @@ int	find_player(t_map *map_parser)
 			{
 				map_parser->player_x = j;
 				map_parser->player_y = i;
+				map_parser->player_orientation = map_parser->map[i][j];
 				co++;
 			}
 			j++;
