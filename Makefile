@@ -17,6 +17,9 @@ SRCS    = cub3d.c \
 			 src/parsing/check_map.c \
 			 src/utils/parsing_utils1.c \
 			 src/utils/parsing_utils2.c \
+			 src/utils/raycasting_utils1.c \
+			 src/raycasting/raycasting_calcul.c \
+			  src/raycasting/game.c \
 			 src/raycasting/raycasting.c
 
 

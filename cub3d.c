@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/01 19:09:53 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/02 10:05:35 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int	xpm_init(t_game *game)
 int	init_mlx(t_map *map_parser, t_game *game)
 {
 	game->mapc = map_parser;
+	game->map = map_parser->map;
 	game->texture =  malloc(sizeof(t_text) * 4);
 	if (!game->texture)
 		return (1);
@@ -92,51 +93,6 @@ int	init_mlx(t_map *map_parser, t_game *game)
 			&game->size_len, &game->endian);
 	return (0);
 }
-
-void rotate_left(t_game *game)
-{
-    double old_dir_x;
-    double old_plane_x;
-
-	if (!game)
-		return;
-	old_dir_x = game->player.dir_x;
-	old_plane_x = game->player.plane_x;
-    game->player.dir_x = game->player.dir_x * cos(game->player.rot_speed) - game->player.dir_y * sin(game->player.rot_speed);
-    game->player.dir_y = old_dir_x * sin(game->player.rot_speed) + game->player.dir_y * cos(game->player.rot_speed);
-    game->player.plane_x = game->player.plane_x * cos(game->player.rot_speed) - game->player.plane_y * sin(game->player.rot_speed);
-    game->player.plane_y = old_plane_x * sin(game->player.rot_speed) + game->player.plane_y * cos(game->player.rot_speed);
-}
-
-void rotate_right(t_game *game)
-{
-    double old_dir_x;
-    double old_plane_x;
-
-	if (!game)
-		return;
-	old_dir_x = game->player.dir_x;
-	old_plane_x = game->player.plane_x;
-    game->player.dir_x = game->player.dir_x * cos(-game->player.rot_speed) - game->player.dir_y * sin(-game->player.rot_speed);
-    game->player.dir_y = old_dir_x * sin(-game->player.rot_speed) + game->player.dir_y * cos(-game->player.rot_speed);
-    game->player.plane_x = game->player.plane_x * cos(-game->player.rot_speed) - game->player.plane_y * sin(-game->player.rot_speed);
-    game->player.plane_y = old_plane_x * sin(-game->player.rot_speed) + game->player.plane_y * cos(-game->player.rot_speed);
-}
-
-int key_press(int keycode, t_game *game)
-{
-	if (!game)
-		return 0;
-    else if (keycode == KEY_A)
-        rotate_left(game);
-    else if (keycode == KEY_D)
-        rotate_right(game);
-	else if (keycode == KEY_ESC)
-        exit(0);
-	raycasting(game);
-    return 0;
-}
-
 
 int	main(int ac, char **av)
 {

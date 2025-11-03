@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/01 19:27:25 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/03 18:10:42 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,43 +30,50 @@
 # define WEAST 2
 # define EAST 3
 
+# define LEFT_ARROW 65361
+# define RIGHT_ARROW 65363
 # define KEY_W 119
 # define KEY_A 97
 # define KEY_S 115
 # define KEY_D 100
 # define KEY_ESC 65307
 
+typedef struct	s_wall
+{
+	int	startdraw;
+	int	enddraw;
+	int	height;
+}	t_wall;
 
 typedef struct s_player
 {
-    double posx;
-    double posy;
-    double dir_x;
-    double dir_y;
-    double plane_x;
-    double plane_y;
+	double	posx;
+	double	posy;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 	double	move_speed;
-	double	rot_speed;
-} t_player;
+	double	rotspeed;
+}	t_player;
 
 typedef struct s_ray
 {
-    double cameraX;
-    double rayDirX;
-    double rayDirY;
-    int mapX;
-    int mapY;
-    double deltaDistX;
-    double deltaDistY;
-    double sideDistX;
-    double sideDistY;
-    int stepX;
-    int stepY;
-    int hit;
-    int side;
-    double perpWallDist;
-}   t_ray;
-
+	double	camerax;
+	double	raydirx;
+	double	raydiry;
+	int		mapx;
+	int		mapy;
+	double	deltadistx;
+	double	deltadisty;
+	double	sidedistx;
+	double	sidedisty;
+	int		stepx;
+	int		stepy;
+	int		hit;
+	int		side;
+	double	perpwalldist;
+}	t_ray;
 
 typedef struct s_map{
 	char	*textures_path[4];
@@ -77,7 +84,7 @@ typedef struct s_map{
 	char	**map;
 	int		player_x;
 	int		player_y;
-	char    player_orientation;
+	char	player_orientation;
 }	t_map;
 
 typedef struct s_text{
@@ -91,18 +98,17 @@ typedef struct s_text{
 }	t_text;
 
 typedef struct s_game{
-	void	*mlx;
-	char	**map;
-	char	*d_addr;
-	void	*window;
-	void	*img;
-	int		bits_per_pixel;
-	int		size_len;
-	int		endian;
-	t_ray	ray;
+	void		*mlx;
+	char		**map;
+	char		*d_addr;
+	void		*window;
+	void		*img;
+	int			bits_per_pixel;
+	int			size_len;
+	int			endian;
 	t_player	player;
-	t_text	*texture;
-	t_map	*mapc;
+	t_text		*texture;
+	t_map		*mapc;
 }	t_game;
 
 int		map_check(t_map *map_parser, char *file);
@@ -117,7 +123,16 @@ char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
-void    raycasting(t_game *game);
+void	raycasting(t_game *game);
 int		init_player(t_game *game, char orientation);
+int		key_press(int keycode, t_game *game);
+int		init_player(t_game *game, char orientation);
+int		rgb_to_int(int rgb[3]);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void	init_dda(t_game *game, t_ray *r);
+void	initialize_ray(t_game *game, t_ray *r, int x);
+void	check_hit(t_game *game, t_ray *r);
+void	check_side(t_game *game, t_ray *r);
+void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
 
 #endif
