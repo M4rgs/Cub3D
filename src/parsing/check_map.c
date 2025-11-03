@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/27 00:10:48 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:51:53 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ int	check_map_char(t_map *map_parser)
 		while (map_parser->map[i][j])
 		{
 			if (map_parser->map[i][j] != '1' && map_parser->map[i][j] != '0'
-				&& map_parser->map[i][j] != '2'
 				&& !ft_isspace(map_parser->map[i][j]) \
 					&& map_parser->map[i][j] != 'N'
 				&& map_parser->map[i][j] != 'W' && map_parser->map[i][j] != 'S'
@@ -72,11 +71,11 @@ int	find_player(t_map *map_parser)
 	int	co;
 
 	co = 0;
-	i = 0;
-	while (map_parser->map && map_parser->map[i])
+	i = -1;
+	while (map_parser->map && map_parser->map[++i])
 	{
-		j = 0;
-		while (map_parser->map[i][j])
+		j = -1;
+		while (map_parser->map[i][++j])
 		{
 			if (map_parser->map[i][j] == 'N' || map_parser->map[i][j] == 'S'
 				||map_parser->map[i][j] == 'E' || map_parser->map[i][j] == 'W')
@@ -86,9 +85,7 @@ int	find_player(t_map *map_parser)
 				map_parser->player_orientation = map_parser->map[i][j];
 				co++;
 			}
-			j++;
 		}
-		i++;
 	}
 	if (co != 1)
 		return (1);
@@ -130,13 +127,13 @@ int	check_map_format(t_map *map_parser)
 		return (1);
 	copy_map(map_parser, start_index);
 	if (check_map_char(map_parser))
-		return (ft_putstr_fd("Error\nInvalid map chars\n", 2), 1);
+		return (ft_putstr_fd(MAP_CONTENT_ERROR, 2), 1);
 	if (new_squere_map(map_parser, number_of_rows))
-		return (ft_putstr_fd("Error\nHeap Problem\n", 2), 1);
+		return (ft_putstr_fd(HEAP_ERROR, 2), 1);
 	if (find_player(map_parser))
-		return (ft_putstr_fd("Error\nPlayer Problem\n", 2), 1);
+		return (ft_putstr_fd(PLAYER_ERROR, 2), 1);
 	test_map = test_map_create(map_parser->map, number_of_rows);
 	if (check_open_wall(test_map))
-		return (ft_putstr_fd("Error\nWalls are open\n", 2), 1);
+		return (ft_putstr_fd(OPEN_WALLS_ERROR, 2), 1);
 	return (0);
 }

@@ -1,22 +1,26 @@
 NAME    = cub3D
 
 GCC     = cc
-CFLAGS  = -Wall  #-Wextra -Werror 
 
-AR      = ar -rc
+CFLAGS  = -Wall -Wextra -Werror #-fsanitize=address -g3
 
 LIBFT   = libft/libft.a
 GNL     = get_next_line/libgnl.a
 MLX_A   = mlx/libmlx.a
 
-Headers = cub3d.h get_next_line.h libft/libft.h
+Headers = cub3d.h get_next_line/get_next_line.h libft/libft.h
 
 SRCS    = cub3d.c \
-			src/parsing/check_textures.c\
+			 src/parsing/check_textures.c\
 			 src/parsing/check_colors.c \
 			 src/parsing/check_map.c \
+			 src/parsing/clean_game.c \
 			 src/utils/parsing_utils1.c \
-			 src/utils/parsing_utils2.c
+			 src/utils/parsing_utils2.c \
+			 src/utils/raycasting_utils1.c \
+			 src/raycasting/raycasting_calcul.c \
+			 src/raycasting/game.c \
+			 src/raycasting/raycasting.c
 
 
 OBJS    = $(SRCS:.c=.o)
@@ -26,29 +30,29 @@ MLX_FLAGS = -lXext -lX11
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(GNL) $(MLX_A)
-	$(GCC) $(CFLAGS) $(OBJS) $(LIBFT) $(GNL) $(MLX_A) $(MLX_FLAGS) -o $(NAME)
+	$(GCC) $(CFLAGS) $(OBJS) $(LIBFT) $(GNL) $(MLX_A) $(MLX_FLAGS) -lm -o $(NAME)
 
 %.o: %.c ${Headers}
 	$(GCC) $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
-	$(MAKE) -C libft
+	make  -C libft
 
 $(GNL):
-	$(MAKE) -C get_next_line
+	make -C get_next_line
 
 $(MLX_A):
-	$(MAKE) -C mlx
+	make -C mlx
 
 clean:
 	rm -f $(OBJS)
-	$(MAKE) -C libft clean
-	$(MAKE) -C get_next_line clean
-	$(MAKE) -C mlx clean
+	make -C libft clean
+	make -C get_next_line clean
+	make -C mlx clean
 
 fclean: clean
 	rm -f $(NAME)
-	$(MAKE) -C libft fclean
-	$(MAKE) -C get_next_line fclean
+	make -C libft fclean
+	make -C get_next_line fclean
 
 re: fclean all

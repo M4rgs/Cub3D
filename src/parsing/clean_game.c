@@ -1,0 +1,74 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   clean_game.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
+/*   Updated: 2025/11/03 18:38:25 by tamounir         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../cub3d.h"
+
+static void	free_textures(t_map *map_parser)
+{
+	if (map_parser->textures_path[NORTH])
+		free(map_parser->textures_path[NORTH]);
+	if (map_parser->textures_path[SOUTH])
+		free(map_parser->textures_path[SOUTH]);
+	if (map_parser->textures_path[WEAST])
+		free(map_parser->textures_path[WEAST]);
+	if (map_parser->textures_path[EAST])
+		free(map_parser->textures_path[EAST]);
+}
+
+void	ft_free_argus(t_map *map_parser)
+{
+	int	i;
+
+	i = 0;
+	if (map_parser->map_cont)
+	{
+		while (map_parser->map_cont && map_parser->map_cont[i])
+		{
+			free(map_parser->map_cont[i]);
+			map_parser->map_cont[i] = NULL;
+			i++;
+		}
+		free(map_parser->map_cont);
+	}
+	i = 0;
+	if (map_parser->map)
+	{
+		while (map_parser->map && map_parser->map[i])
+		{
+			free(map_parser->map[i]);
+			map_parser->map[i] = NULL;
+			i++;
+		}
+		free(map_parser->map);
+	}
+	free_textures(map_parser);
+}
+
+void	clean_game(t_game *game)
+{
+	int	i;
+
+	i = -1;
+	while (++i < 4)
+		mlx_destroy_image(game->mlx, game->texture[i].img);
+	free(game->texture);
+	game->texture = NULL;
+	mlx_destroy_image(game->mlx, game->img);
+	game->img = NULL;
+	mlx_destroy_window(game->mlx, game->window);
+	game->window = NULL;
+	mlx_destroy_display(game->mlx);
+	free(game->mlx);
+	game->mlx = NULL;
+	ft_free_argus(game->mapc);
+	exit(0);
+}

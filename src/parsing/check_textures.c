@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/09/27 04:19:07 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:55:06 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@ int	check_saved_textures(int textures_num, t_map *map_parser)
 	while (++i < 4)
 	{
 		if (!map_parser->textures_path[i] || textures_num != 4)
-			return (ft_putstr_fd("Error\nWrong number of textures\n", 2), 1);
+			return (ft_putstr_fd(TEXTURES_NUMBER_ERROR, 2), 1);
 	}
 	i = -1;
 	while (++i < 4)
 	{
 		fd = open(map_parser->textures_path[i], O_RDONLY);
 		if (fd == -1)
-			return (ft_putstr_fd("Error\nTexture file not found\n", 2), 1);
+			return (ft_putstr_fd(TEXTURE_FILE_ERROR, 2), 1);
 		close(fd);
 	}
 	return (0);
@@ -78,6 +78,7 @@ static int	load_lines(t_map *map_parser, char *file, int nlines)
 	char	*line;
 	char	*trim;
 
+	(void)nlines;
 	fd = open(file, O_RDONLY);
 	if (fd < 0)
 		return (1);

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 04:54:03 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/23 13:47:07 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:49:53 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ int	check_rgp(int *counRgb, char *line, t_map *map_parser, char *cont)
 
 	trim = ft_strtrim(line, cont);
 	splitted = ft_split(trim, ',');
-	if (!splitted)
-		return (1);
+	if (splitted == NULL)
+		return (free(trim), 1);
 	i = 0;
 	free(trim);
 	if (check_rgbdigits(splitted))
@@ -79,17 +79,17 @@ int	check_rgb(t_map *map_parser)
 		if (!ft_strncmp(trim, "F ", 2))
 		{
 			if (check_rgp(&j, trim, map_parser, "F \t"))
-				return (ft_putstr_fd("Error\nWrong RGB colors format\n", 2), 1);
+				return (free(trim), ft_putstr_fd(RGB_ERROR, 2), 1);
 		}
 		if (!ft_strncmp(trim, "C ", 2))
 		{
 			if (check_rgp(&j, trim, map_parser, "C \t"))
-				return (ft_putstr_fd("Error\nWrong RGB colors format\n", 2), 1);
+				return (free(trim), ft_putstr_fd(RGB_ERROR, 2), 1);
 		}
 		free(trim);
 	}
 	if (j != 2)
-		return (ft_putstr_fd("Error\nWrong number of RGB\n", 2), 1);
+		return (ft_putstr_fd(RGB_NUM_ERROR, 2), 1);
 	else
 		return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/27 00:10:40 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:56:24 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,73 @@
 # include <unistd.h>
 # include <stdio.h>
 # include <fcntl.h>
+# include <math.h>
+
+# define SCREEN_WIDTH 1640
+# define SCREEN_HEIGHT 1480
 
 # define NORTH 0
 # define SOUTH 1
 # define WEAST 2
 # define EAST 3
+
+# define LEFT_ARROW 65361
+# define RIGHT_ARROW 65363
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_ESC 65307
+
+# define PARAM_ERROR "Error\nWrong parametres, try < ./Cub3D map.cub>\n"
+# define EXTANTION_ERROR "Error\nInvalid map extantion '.cub'\n"
+# define RGB_ERROR "Error\nWrong RGB colors format\n"
+# define TEXTURES_NUMBER_ERROR "Error\nWrong number of textures\n"
+# define TEXTURE_FILE_ERROR "Error\nTexture file not found\n"
+# define RGB_NUM_ERROR "Error\nWrong number of RGB\n"
+# define MAP_CONTENT_ERROR "Error\nInvalid map chars\n"
+# define HEAP_ERROR "Error\nHeap Problem\n"
+# define PLAYER_ERROR "Error\nPlayer Problem\n"
+# define OPEN_WALLS_ERROR "Error\nWalls are open\n"
+# define MLX_INIT_ERROR "Error\nMlx initialize faild !\n"
+# define MLX_WINDOW_ERROR "Error\nFailed loading window !\n"
+
+typedef struct s_wall
+{
+	int	startdraw;
+	int	enddraw;
+	int	height;
+}	t_wall;
+
+typedef struct s_player
+{
+	double	posx;
+	double	posy;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
+	double	move_speed;
+	double	rotspeed;
+}	t_player;
+
+typedef struct s_ray
+{
+	double	camerax;
+	double	raydirx;
+	double	raydiry;
+	int		mapx;
+	int		mapy;
+	double	deltadistx;
+	double	deltadisty;
+	double	sidedistx;
+	double	sidedisty;
+	int		stepx;
+	int		stepy;
+	int		hit;
+	int		side;
+	double	perpwalldist;
+}	t_ray;
 
 typedef struct s_map{
 	char	*textures_path[4];
@@ -49,16 +111,17 @@ typedef struct s_text{
 }	t_text;
 
 typedef struct s_game{
-	void	*mlx;
-	char	**map;
-	char	*d_addr;
-	void	*window;
-	void	*img;
-	int		bits_per_pixel;
-	int		size_len;
-	int		endian;
-	t_text	*texture;
-	t_map	*mapc;
+	void		*mlx;
+	char		**map;
+	char		*d_addr;
+	void		*window;
+	void		*img;
+	int			bits_per_pixel;
+	int			size_len;
+	int			endian;
+	t_player	player;
+	t_text		*texture;
+	t_map		*mapc;
 }	t_game;
 
 int		map_check(t_map *map_parser, char *file);
@@ -73,4 +136,17 @@ char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
+void	clean_game(t_game *game);
+void	raycasting(t_game *game);
+int		init_player(t_game *game, char orientation);
+int		key_press(int keycode, t_game *game);
+int		init_player(t_game *game, char orientation);
+int		rgb_to_int(int rgb[3]);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void	init_dda(t_game *game, t_ray *r);
+void	initialize_ray(t_game *game, t_ray *r, int x);
+void	check_hit(t_game *game, t_ray *r);
+void	check_side(t_game *game, t_ray *r);
+void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
+
 #endif

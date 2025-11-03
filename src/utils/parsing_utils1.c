@@ -6,47 +6,11 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:53:57 by tamounir          #+#    #+#             */
-/*   Updated: 2025/10/23 13:48:03 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/03 18:38:01 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
-
-void	ft_free_argus(t_map *map_parser)
-{
-	int	i;
-
-	i = 0;
-	if (map_parser->map_cont)
-	{
-		while (map_parser->map_cont && map_parser->map_cont[i])
-		{
-			free(map_parser->map_cont[i]);
-			map_parser->map_cont[i] = NULL;
-			i++;
-		}
-		free(map_parser->map_cont);
-	}
-	i = 0;
-	// if (map_parser->map)
-	// {
-	// 	while (map_parser->map && map_parser->map[i])
-	// 	{
-	// 		free(map_parser->map[i]);
-	// 		map_parser->map[i] = NULL;
-	// 		i++;
-	// 	}
-	// 	free(map_parser->map);
-	// }
-	if (map_parser->textures_path[NORTH])
-		free(map_parser->textures_path[NORTH]);
-	if (map_parser->textures_path[SOUTH])
-		free(map_parser->textures_path[SOUTH]);
-	if (map_parser->textures_path[WEAST])
-		free(map_parser->textures_path[WEAST]);
-	if (map_parser->textures_path[EAST])
-		free(map_parser->textures_path[EAST]);
-}
 
 char	*expand_and_pad(char *src, int width)
 {
@@ -58,22 +22,18 @@ char	*expand_and_pad(char *src, int width)
 	dst = malloc(width + 1);
 	if (!dst)
 		return (NULL);
-	i = 0;
+	i = -1;
 	j = 0;
-	while (src[i] && j < width)
+	while (src[++i] && j < width)
 	{
 		if (src[i] == '\t')
 		{
-			k = 0;
-			while (k < 4 && j < width)
-			{
+			k = -1;
+			while (++k < 4 && j < width)
 				dst[j++] = ' ';
-				k++;
-			}
 		}
 		else
 			dst[j++] = src[i];
-		i++;
 	}
 	while (j < width)
 		dst[j++] = ' ';
