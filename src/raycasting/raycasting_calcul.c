@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_calcul.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:09:23 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/03 17:55:45 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/05 08:57:50 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,8 +77,8 @@ void	check_hit(t_game *game, t_ray *r)
 			r->mapy += r->stepy;
 			r->side = 1;
 		}
-		if (r->mapy < 0 || r->mapx < 0 || r->mapy >= game->mapc->width || \
-				r->mapx >= game->mapc->width)
+		if (r->mapx < 0 || r->mapx >= game->mapc->width
+			|| r->mapy < 0 || r->mapy >= game->mapc->height)
 			break ;
 		if (game->mapc->map[r->mapy][r->mapx] == '1')
 			r->hit = 1;

@@ -6,98 +6,72 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/03 18:28:47 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/04 12:44:41 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../cub3d.h"
 
-void	rotate_left(t_game *game)
-{
-	double	old_dir_x;
-	double	old_plane_x;
-
-	if (!game)
-		return ;
-	old_dir_x = game->player.dir_x;
-	old_plane_x = game->player.plane_x;
-	game->player.dir_x = game->player.dir_x * cos(game->player.rotspeed) - \
-		game->player.dir_y * sin(game->player.rotspeed);
-	game->player.dir_y = old_dir_x * sin(game->player.rotspeed) + \
-		game->player.dir_y * cos(game->player.rotspeed);
-	game->player.plane_x = game->player.plane_x * cos(game->player.rotspeed) - \
-		game->player.plane_y * sin(game->player.rotspeed);
-	game->player.plane_y = old_plane_x * sin(game->player.rotspeed) + \
-		game->player.plane_y * cos(game->player.rotspeed);
-}
-
-void	rotate_right(t_game *game)
-{
-	double	old_dir_x;
-	double	oldplane_x;
-
-	if (!game)
-		return ;
-	old_dir_x = game->player.dir_x;
-	oldplane_x = game->player.plane_x;
-	game->player.dir_x = game->player.dir_x * cos(-game->player.rotspeed) - \
-		game->player.dir_y * sin(-game->player.rotspeed);
-	game->player.dir_y = old_dir_x * sin(-game->player.rotspeed) + \
-		game->player.dir_y * cos(-game->player.rotspeed);
-	game->player.plane_x = game->player.plane_x * cos(-game->player.rotspeed) - \
-		game->player.plane_y * sin(-game->player.rotspeed);
-	game->player.plane_y = oldplane_x * sin(-game->player.rotspeed) + \
-		game->player.plane_y * cos(-game->player.rotspeed);
-}
-
-void	move_forward(t_game *game)
-{
-	double	new_x;
-	double	new_y;
-
-	if (!game || !game->mapc || !game->mapc->map)
-		return ;
-	new_x = game->player.posx + game->player.dir_x * \
-		game->player.move_speed;
-	new_y = game->player.posy + game->player.dir_y * \
-		game->player.move_speed;
-	if (game->map[(int)new_y][(int)game->player.posx] != '1')
-		game->player.posy = new_y;
-	if (game->map[(int)game->player.posy][(int)new_x] != '1')
-		game->player.posx = new_x;
-}
-
-void	move_backward(t_game *game)
-{
-	double	new_x;
-	double	new_y;
-
-	if (!game || !game->mapc || !game->mapc->map)
-		return ;
-	new_x = game->player.posx - game->player.dir_x * \
-		game->player.move_speed;
-	new_y = game->player.posy - game->player.dir_y * \
-		game->player.move_speed;
-	if (game->map[(int)new_y][(int)game->player.posx] != '1')
-		game->player.posy = new_y;
-	if (game->map[(int)game->player.posy][(int)new_x] != '1')
-		game->player.posx = new_x;
-}
-
 int	key_press(int keycode, t_game *game)
 {
-	if (!game)
-		return (0);
 	if (keycode == KEY_W)
-		move_forward(game);
+		game->keys.w = 1;
+	if (keycode == LEFT_SHIFT)
+		game->keys.sh = 1;
 	else if (keycode == KEY_S)
-		move_backward(game);
-	else if (keycode == KEY_A || keycode == LEFT_ARROW)
-		rotate_left(game);
-	else if (keycode == KEY_D || keycode == RIGHT_ARROW)
-		rotate_right(game);
+		game->keys.s = 1;
+	else if (keycode == KEY_D)
+		game->keys.a = 1;
+	else if (keycode == KEY_A)
+		game->keys.d = 1;
+	else if (keycode == RIGHT_ARROW)
+		game->keys.left = 1;
+	else if (keycode == LEFT_ARROW)
+		game->keys.right = 1;
 	else if (keycode == KEY_ESC)
 		clean_game(game);
+	return (0);
+}
+
+int	key_release(int keycode, t_game *game)
+{
+	if (keycode == KEY_W)
+		game->keys.w = 0;
+	if (keycode == LEFT_SHIFT)
+	{
+		game->keys.sh = 0;
+		game->player.move_speed = 0.05;
+	}
+	else if (keycode == KEY_S)
+		game->keys.s = 0;
+	else if (keycode == KEY_D)
+		game->keys.a = 0;
+	else if (keycode == KEY_A)
+		game->keys.d = 0;
+	else if (keycode == RIGHT_ARROW)
+		game->keys.left = 0;
+	else if (keycode == LEFT_ARROW)
+		game->keys.right = 0;
+	return (0);
+}
+
+int	game_loop(t_game *game)
+{
+	if (game->keys.w)
+		move_forward(game);
+	if (game->keys.s)
+		move_backward(game);
+	if (game->keys.a)
+		move_left(game);
+	if (game->keys.d)
+		move_right(game);
+	if (game->keys.sh)
+		game->player.move_speed = 0.1;
+	if (game->keys.left)
+		rotate_left(game);
+	if (game->keys.right)
+		rotate_right(game);
 	raycasting(game);
+	mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
 	return (0);
 }

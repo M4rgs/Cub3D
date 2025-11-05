@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:53:57 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/03 18:38:01 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:02:08 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ void	get_max_len(t_map *map_parser)
 			r = count;
 		i++;
 	}
+	map_parser->height = i;
 	map_parser->width = r;
 }
 
@@ -101,4 +102,18 @@ int	wall_checker(char **arr, int y, int x)
 	right = wall_checker(arr, y, x + 1);
 	left = wall_checker(arr, y, x - 1);
 	return (up || down || right || left);
+}
+
+int	is_empty_line(char *line)
+{
+	int	i;
+
+	i = 0;
+	while (line[i])
+	{
+		if (!ft_isspace(line[i]))
+			return (0);
+		i++;
+	}
+	return (1);
 }

@@ -2,7 +2,7 @@ NAME    = cub3D
 
 GCC     = cc
 
-CFLAGS  = -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS  =  -O3
 
 LIBFT   = libft/libft.a
 GNL     = get_next_line/libgnl.a
@@ -14,12 +14,14 @@ SRCS    = cub3d.c \
 			 src/parsing/check_textures.c\
 			 src/parsing/check_colors.c \
 			 src/parsing/check_map.c \
+			 src/parsing/put_textures.c \
 			 src/parsing/clean_game.c \
 			 src/utils/parsing_utils1.c \
 			 src/utils/parsing_utils2.c \
 			 src/utils/raycasting_utils1.c \
 			 src/raycasting/raycasting_calcul.c \
 			 src/raycasting/game.c \
+			 src/raycasting/movements.c \
 			 src/raycasting/raycasting.c
 
 
@@ -56,3 +58,12 @@ fclean: clean
 	make -C get_next_line fclean
 
 re: fclean all
+
+
+
+
+
+
+
+
+###### checki map w7da machi joj 

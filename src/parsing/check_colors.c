@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 04:54:03 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/03 18:49:53 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:12:24 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,15 @@ int	check_rgbdigits(char **splitted)
 {
 	int		j;
 	int		i;
+	int		rgb;
 
 	i = 0;
 	while (splitted[i])
 	{
 		if (splitted[i][0] == '\0')
 			return (1);
-		if (ft_atoi(splitted[i]) < 0 || ft_atoi(splitted[i]) > 255)
+		rgb = ft_atoi(splitted[i]);
+		if (numlen(rgb) > 3 || rgb < 0 || rgb > 255)
 			return (-1);
 		j = 0;
 		while (splitted[i][j])
@@ -38,6 +40,22 @@ int	check_rgbdigits(char **splitted)
 	return (0);
 }
 
+int	how_many_coloms(char *line)
+{
+	int	i;
+	int	cou;
+
+	i = 0;
+	cou = 0;
+	while (line[i])
+	{
+		if (line[i] == ',')
+			cou++;
+		i++;
+	}
+	return cou;
+}
+
 int	check_rgp(int *counRgb, char *line, t_map *map_parser, char *cont)
 {
 	char	**splitted;
@@ -45,6 +63,8 @@ int	check_rgp(int *counRgb, char *line, t_map *map_parser, char *cont)
 	int		i;
 
 	trim = ft_strtrim(line, cont);
+	if (how_many_coloms(line) != 2)
+		return (free(trim), 1);
 	splitted = ft_split(trim, ',');
 	if (splitted == NULL)
 		return (free(trim), 1);

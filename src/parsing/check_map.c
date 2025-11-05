@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/03 18:51:53 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:02:05 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,29 @@
 
 int	check_map_char(t_map *map_parser)
 {
-	int	j;
 	int	i;
+	int	j;
+	int	see;
 
 	i = 0;
+	see = 0;
 	while (map_parser->map && map_parser->map[i])
 	{
+		if (is_empty_line(map_parser->map[i]))
+		{
+			if (see)
+				return (1);
+		}
+		else
+			see = 1;
 		j = 0;
 		while (map_parser->map[i][j])
 		{
 			if (map_parser->map[i][j] != '1' && map_parser->map[i][j] != '0'
-				&& !ft_isspace(map_parser->map[i][j]) \
-					&& map_parser->map[i][j] != 'N'
-				&& map_parser->map[i][j] != 'W' && map_parser->map[i][j] != 'S'
+				&& !ft_isspace(map_parser->map[i][j])
+				&& map_parser->map[i][j] != 'N'
+				&& map_parser->map[i][j] != 'W'
+				&& map_parser->map[i][j] != 'S'
 				&& map_parser->map[i][j] != 'E')
 				return (1);
 			j++;
@@ -35,6 +45,7 @@ int	check_map_char(t_map *map_parser)
 	}
 	return (0);
 }
+
 
 int	new_squere_map(t_map *map_parser, int number_of_rows)
 {
@@ -104,7 +115,12 @@ int	check_open_wall(char **test_map)
 		j = 0;
 		while (test_map[i][j])
 		{
-			if (test_map[i][j] == '0' && wall_checker(test_map, i, j))
+			if ((test_map[i][j] == '0'\
+				|| test_map[i][j] == 'N'\
+				|| test_map[i][j] == 'S'\
+				|| test_map[i][j] == 'N'\
+				|| test_map[i][j] == 'E') \
+					&& wall_checker(test_map, i, j))
 				return (free_split(test_map), 1);
 			j++;
 		}

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/03 18:56:10 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/04 12:42:42 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,7 @@ int	check_map_arg(int ac, char **av)
 	}
 	fd = open(av[1], O_RDONLY);
 	if (fd < 0)
-	{
-		perror(av[1]);
-		return (-1);
-	}
+		return (ft_putstr_fd(ERROR_MAP_NOT_FOUND, 2), -1);
 	return (0);
 }
 
@@ -101,6 +98,7 @@ int	main(int ac, char **av)
 
 	if (check_map_arg(ac, av))
 		return (1);
+	game.keys = (t_keys){0, 0, 0, 0, 0, 0, 0};
 	init_struct(&map_parser);
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
@@ -111,6 +109,8 @@ int	main(int ac, char **av)
 	raycasting(&game);
 	mlx_put_image_to_window(game.mlx, game.window, game.img, 0, 0);
 	mlx_hook(game.window, 2, 1L << 0, key_press, &game);
+	mlx_hook(game.window, 3, 1L << 1, key_release, &game);
+	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_loop(game.mlx);
 	ft_free_argus(&map_parser);
 	return (0);

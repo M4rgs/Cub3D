@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/03 18:56:24 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/05 14:02:30 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,10 @@
 # define KEY_S 115
 # define KEY_D 100
 # define KEY_ESC 65307
+# define LEFT_SHIFT  65505
 
 # define PARAM_ERROR "Error\nWrong parametres, try < ./Cub3D map.cub>\n"
+# define ERROR_MAP_NOT_FOUND "Error\nMap File not found !\n"
 # define EXTANTION_ERROR "Error\nInvalid map extantion '.cub'\n"
 # define RGB_ERROR "Error\nWrong RGB colors format\n"
 # define TEXTURES_NUMBER_ERROR "Error\nWrong number of textures\n"
@@ -57,6 +59,17 @@ typedef struct s_wall
 	int	enddraw;
 	int	height;
 }	t_wall;
+
+typedef struct s_keys
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+	int	sh;
+}	t_keys;
 
 typedef struct s_player
 {
@@ -94,6 +107,7 @@ typedef struct s_map{
 	int		floor_color[3];
 	int		ceiling_color[3];
 	int		width;
+	int		height;
 	char	**map;
 	int		player_x;
 	int		player_y;
@@ -122,7 +136,17 @@ typedef struct s_game{
 	t_player	player;
 	t_text		*texture;
 	t_map		*mapc;
+	t_keys		keys;
 }	t_game;
+
+typedef struct s_texinfo
+{
+	t_text	*tex;
+	double	step;
+	double	tex_pos;
+	int		tex_x;
+	int		tex_num;
+}	t_texinfo;
 
 int		map_check(t_map *map_parser, char *file);
 int		check_rgb(t_map *map_parser);
@@ -134,6 +158,8 @@ int		wall_checker(char **arr, int y, int x);
 int		get_start_index(t_map *map_parser, int *start_index);
 char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
+int		is_empty_line(char *line);
+int 	numlen(int n);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
 void	clean_game(t_game *game);
@@ -148,5 +174,15 @@ void	initialize_ray(t_game *game, t_ray *r, int x);
 void	check_hit(t_game *game, t_ray *r);
 void	check_side(t_game *game, t_ray *r);
 void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
+void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y);
+void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t);
+int		game_loop(t_game *game);
+int		key_release(int keycode, t_game *game);
+void	move_left(t_game *game);
+void	move_right(t_game *game);
+void	rotate_left(t_game *game);
+void	rotate_right(t_game *game);
+void	move_forward(t_game *game);
+void	move_backward(t_game *game);
 
 #endif
