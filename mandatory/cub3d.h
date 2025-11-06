@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:18:16 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:58:01 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -184,5 +184,6 @@ void	rotate_left(t_game *game);
 void	rotate_right(t_game *game);
 void	move_forward(t_game *game);
 void	move_backward(t_game *game);
+int		close_window(t_game *game);
 
 #endif

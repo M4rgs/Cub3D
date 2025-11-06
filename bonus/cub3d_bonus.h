@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:26:42 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:57:12 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -190,9 +190,8 @@ void	rotate_left(t_game *game);
 void	rotate_right(t_game *game);
 void	move_forward(t_game *game);
 void	move_backward(t_game *game);
-
-
-
+int		mouse_move(int x, int y, t_game *game);
+int		close_window(t_game *game);
 void    interact_with_door(t_game *game);
 int		check_doors(char **map);
 

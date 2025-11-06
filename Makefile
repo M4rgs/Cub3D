@@ -40,7 +40,8 @@ SRCS_BONUS = bonus/cub3d_bonus.c \
 			 	bonus/src/raycasting/game.c \
 			 	bonus/src/raycasting/movements.c \
 			 	bonus/src/raycasting/raycasting.c \
-			 	bonus/src/parsing/open_doors.c
+			 	bonus/src/parsing/open_doors.c \
+				bonus/src/parsing/mouse_move.c
 
 
 OBJS    = $(SRCS:.c=.o)
