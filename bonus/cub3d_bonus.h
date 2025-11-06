@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 19:29:16 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 19:48:09 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,14 @@
 
 # define SCREEN_WIDTH 1280
 # define SCREEN_HEIGHT 720
+
+# define SCALE 20
+# define MM_PLAYER_SIZE 15
+# define MM_WALL_COLOR        0x000000
+# define MM_FLOOR_COLOR       0xFFFFFF
+# define MM_DOOR_CLOSED_COLOR 0x8B4513
+# define MM_DOOR_OPEN_COLOR   0xFFD700
+# define MM_PLAYER_COLOR      0xFF0000
 
 # define NORTH 0
 # define SOUTH 1
@@ -204,5 +212,8 @@ void	move_backward(t_game *game);
 int		mouse_move(int x, int y, t_game *game);
 void    interact_with_door(t_game *game);
 int		check_doors(char **map);
+void	draw_minimap(t_game *game);
+void	draw_minimap_player(t_game *game);
+void	draw_player_direction(t_game *game);
 
 #endif
