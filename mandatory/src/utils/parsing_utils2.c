@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 04:07:02 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/05 14:01:47 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 19:23:58 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ int	count_file_lines(char *file)
 	return (count);
 }
 
-int numlen(int n)
+int	numlen(int n)
 {
 	int	i;
 
@@ -102,7 +102,7 @@ int numlen(int n)
 		i++;
 		n = n / 10;
 		if (n == 0)
-			break;
+			break ;
 	}
 	return (i);
 }

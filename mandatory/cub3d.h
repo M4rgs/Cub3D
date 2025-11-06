@@ -6,16 +6,15 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 14:39:59 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 19:21:07 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "../libft/libft.h"
 # include "../mlx/mlx.h"
-# include "../get_next_line/get_next_line.h"
+# include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>
 # include <stdio.h>
@@ -148,6 +147,20 @@ typedef struct s_texinfo
 	int		tex_num;
 }	t_texinfo;
 
+
+
+////////HELPER FUCNTIONS////////
+int		ft_isspace(const char c);
+char	**ft_split(const char *s, char c);
+void	ft_putstr_fd(char *s, int fd);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
+int		ft_atoi(const char *str);
+char	*ft_strdup(const char *s1);
+size_t	ft_strlen(const char *s);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+int		ft_isdigit(int c);
+char	*ft_strtrim(char const *s1, char const *set);
+////////HELPER FUCNTIONS////////
 int		map_check(t_map *map_parser, char *file);
 int		check_rgb(t_map *map_parser);
 int		check_map_format(t_map *map_parser);

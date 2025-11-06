@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/05 14:02:05 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 18:49:03 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,11 @@ int	check_open_wall(char **test_map)
 	free_split(test_map);
 	return (0);
 }
+// int	check_one_map(char **map)
+// {
+	
+
+// }
 
 int	check_map_format(t_map *map_parser)
 {
@@ -149,6 +154,8 @@ int	check_map_format(t_map *map_parser)
 	if (find_player(map_parser))
 		return (ft_putstr_fd(PLAYER_ERROR, 2), 1);
 	test_map = test_map_create(map_parser->map, number_of_rows);
+	// if (check_one_map(test_map))
+	// 	return (ft_putstr_fd("hhhhh\n", 2), 1);
 	if (check_open_wall(test_map))
 		return (ft_putstr_fd(OPEN_WALLS_ERROR, 2), 1);
 	return (0);
