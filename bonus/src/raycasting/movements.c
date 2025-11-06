@@ -1,7 +1,7 @@
 
 #include "../../cub3d_bonus.h"
 
-int is_blocking(char c, t_game *game)
+int is_blocking(char c)
 {
 	return  (c == 'D' || c == '1');
 }
@@ -15,10 +15,10 @@ void	move_left(t_game *game)
 		return ;
 	new_x = game->player.posx - game->player.dir_y * game->player.move_speed;
 	new_y = game->player.posy + game->player.dir_x * game->player.move_speed;
-	if (!is_blocking(game->map[(int)game->player.posy][(int)(new_x - game->player.dir_y * 0.4)], game))
+	if (!is_blocking(game->map[(int)game->player.posy][(int)(new_x - game->player.dir_y * 0.4)]))
     	game->player.posx = new_x;
 
-	if (!is_blocking(game->map[(int)(new_y + game->player.dir_x * 0.4)][(int)game->player.posx], game))
+	if (!is_blocking(game->map[(int)(new_y + game->player.dir_x * 0.4)][(int)game->player.posx]))
     	game->player.posy = new_y;
 
 }
@@ -32,10 +32,10 @@ void	move_right(t_game *game)
 		return ;
 	new_x = game->player.posx + game->player.dir_y * game->player.move_speed;
 	new_y = game->player.posy - game->player.dir_x * game->player.move_speed;
-	if (!is_blocking(game->map[(int)(game->player.posy)][(int)(new_x + game->player.dir_y * 0.4)], game))
+	if (!is_blocking(game->map[(int)(game->player.posy)][(int)(new_x + game->player.dir_y * 0.4)]))
     	game->player.posx = new_x;
 
-	if (!is_blocking(game->map[(int)(new_y - game->player.dir_x * 0.4)][(int)(game->player.posx)], game))
+	if (!is_blocking(game->map[(int)(new_y - game->player.dir_x * 0.4)][(int)(game->player.posx)]))
     	game->player.posy = new_y;
 
 }
@@ -88,10 +88,10 @@ void	move_forward(t_game *game)
 	new_x = game->player.posx + game->player.dir_x * game->player.move_speed;
 	new_y = game->player.posy + game->player.dir_y * game->player.move_speed;
 	if (!is_blocking(game->map[(int)(game->player.posy)][(int)(new_x + \
-			game->player.dir_x * 0.4)], game))
+			game->player.dir_x * 0.4)]))
 		game->player.posx = new_x;
 	if (!is_blocking(game->map[(int)(new_y + game->player.dir_y * \
-			0.4)][(int)(game->player.posx)], game))
+			0.4)][(int)(game->player.posx)]))
 		game->player.posy = new_y;
 }
 
@@ -104,8 +104,8 @@ void	move_backward(t_game *game)
 		return ;
 	new_x = game->player.posx - game->player.dir_x * game->player.move_speed;
 	new_y = game->player.posy - game->player.dir_y * game->player.move_speed;
-	if (!is_blocking(game->map[(int)(game->player.posy)][(int)(new_x - game->player.dir_x * 0.4)], game))
+	if (!is_blocking(game->map[(int)(game->player.posy)][(int)(new_x - game->player.dir_x * 0.4)]))
 		game->player.posx = new_x;
-	if (!is_blocking(game->map[(int)(new_y - game->player.dir_y * 0.4)][(int)(game->player.posx)], game))
+	if (!is_blocking(game->map[(int)(new_y - game->player.dir_y * 0.4)][(int)(game->player.posx)]))
 		game->player.posy = new_y;
 }
