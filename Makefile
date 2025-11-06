@@ -3,7 +3,7 @@ NAME_BONUS = cub3D_bonus
 
 GCC     = cc
 
-CFLAGS  =  -O3 -fsanitize=address -g3
+CFLAGS  =  -O3 #-fsanitize=address -g3
 
 LIBFT   = libft/libft.a
 GNL     = get_next_line/libgnl.a

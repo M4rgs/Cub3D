@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:07:00 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/06 09:06:03 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 14:42:16 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	init_player(t_game *game, char orientation)
 	game->player.posx = game->mapc->player_x + 0.5;
 	game->player.posy = game->mapc->player_y + 0.5;
 	game->player.move_speed = 0.02;
-	game->player.rotspeed = 0.05;
+	game->player.rotspeed = 0.03;
 	if (orientation == 'N')
 	{
 		game->player.dir_x = 0;

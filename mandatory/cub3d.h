@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 13:58:01 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/06 14:39:59 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ int		is_empty_line(char *line);
 int 	numlen(int n);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
-void	clean_game(t_game *game);
+int		clean_game(t_game *game);
 void	raycasting(t_game *game);
 int		init_player(t_game *game, char orientation);
 int		key_press(int keycode, t_game *game);
@@ -184,6 +184,5 @@ void	rotate_left(t_game *game);
 void	rotate_right(t_game *game);
 void	move_forward(t_game *game);
 void	move_backward(t_game *game);
-int		close_window(t_game *game);
 
 #endif

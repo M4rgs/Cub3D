@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:29:21 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 14:38:43 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	ft_free_argus(t_map *map_parser)
 	free_textures(map_parser);
 }
 
-void	clean_game(t_game *game)
+int	clean_game(t_game *game)
 {
 	int	i;
 
