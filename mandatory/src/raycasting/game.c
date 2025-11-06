@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/04 12:44:41 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 09:06:13 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	key_release(int keycode, t_game *game)
 	if (keycode == LEFT_SHIFT)
 	{
 		game->keys.sh = 0;
-		game->player.move_speed = 0.05;
+		game->player.move_speed = 0.02;
 	}
 	else if (keycode == KEY_S)
 		game->keys.s = 0;
@@ -66,7 +66,7 @@ int	game_loop(t_game *game)
 	if (game->keys.d)
 		move_right(game);
 	if (game->keys.sh)
-		game->player.move_speed = 0.1;
+		game->player.move_speed = 0.05;
 	if (game->keys.left)
 		rotate_left(game);
 	if (game->keys.right)

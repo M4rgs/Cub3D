@@ -6,11 +6,11 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:07:00 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/04 11:31:03 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 09:29:21 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../cub3d.h"
+#include "../../cub3d_bonus.h"
 
 static	int	init_player2(t_game *game, char orientation)
 {
@@ -39,7 +39,7 @@ int	init_player(t_game *game, char orientation)
 		return (0);
 	game->player.posx = game->mapc->player_x + 0.5;
 	game->player.posy = game->mapc->player_y + 0.5;
-	game->player.move_speed = 0.05;
+	game->player.move_speed = 0.02;
 	game->player.rotspeed = 0.05;
 	if (orientation == 'N')
 	{

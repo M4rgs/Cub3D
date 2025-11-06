@@ -1,0 +1,199 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
+/*   Updated: 2025/11/06 09:26:42 by tamounir         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
+
+# include "../libft/libft.h"
+# include "../mlx/mlx.h"
+# include "../get_next_line/get_next_line.h"
+
+# include <unistd.h>
+# include <stdio.h>
+# include <fcntl.h>
+# include <math.h>
+
+# define SCREEN_WIDTH 1280
+# define SCREEN_HEIGHT 720
+
+# define NORTH 0
+# define SOUTH 1
+# define WEAST 2
+# define EAST 3
+# define DOOR 4
+
+# define LEFT_ARROW 65361
+# define RIGHT_ARROW 65363
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_E 101
+# define KEY_ESC 65307
+# define LEFT_SHIFT  65505
+
+# define PARAM_ERROR "Error\nWrong parametres, try < ./Cub3D map.cub>\n"
+# define ERROR_MAP_NOT_FOUND "Error\nMap File not found !\n"
+# define EXTANTION_ERROR "Error\nInvalid map extantion '.cub'\n"
+# define RGB_ERROR "Error\nWrong RGB colors format\n"
+# define TEXTURES_NUMBER_ERROR "Error\nWrong number of textures\n"
+# define TEXTURE_FILE_ERROR "Error\nTexture file not found\n"
+# define RGB_NUM_ERROR "Error\nWrong number of RGB\n"
+# define MAP_CONTENT_ERROR "Error\nInvalid map chars\n"
+# define HEAP_ERROR "Error\nHeap Problem\n"
+# define PLAYER_ERROR "Error\nPlayer Problem\n"
+# define OPEN_WALLS_ERROR "Error\nWalls are open\n"
+# define MLX_INIT_ERROR "Error\nMlx initialize faild !\n"
+# define MLX_WINDOW_ERROR "Error\nFailed loading window !\n"
+# define OPEN_DOORS_ERROR "Error\nInvalid door placement!\n"
+
+typedef struct s_wall
+{
+	int	startdraw;
+	int	enddraw;
+	int	height;
+}	t_wall;
+
+typedef struct s_keys
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+	int	sh;
+	int	e;
+}	t_keys;
+
+typedef struct s_player
+{
+	double	posx;
+	double	posy;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
+	double	move_speed;
+	double	rotspeed;
+}	t_player;
+
+typedef struct s_ray
+{
+	double	camerax;
+	double	raydirx;
+	double	raydiry;
+	int		mapx;
+	int		mapy;
+	double	deltadistx;
+	double	deltadisty;
+	double	sidedistx;
+	double	sidedisty;
+	int		stepx;
+	int		stepy;
+	int		hit;
+	int		side;
+	double	perpwalldist;
+	char	hit_char;
+}	t_ray;
+
+typedef struct s_map{
+	char	*textures_path[5];
+	char	**map_cont;
+	int		floor_color[3];
+	int		ceiling_color[3];
+	int		width;
+	int		height;
+	char	**map;
+	int		player_x;
+	int		player_y;
+	char	player_orientation;
+	int		opened;
+}	t_map;
+
+typedef struct s_text{
+	char	*d_addr;
+	void	*img;
+	int		width;
+	int		height;
+	int		bits_per_pixel;
+	int		size_len;
+	int		endian;
+}	t_text;
+
+typedef struct s_game{
+	void		*mlx;
+	char		**map;
+	char		*d_addr;
+	void		*window;
+	void		*img;
+	int			bits_per_pixel;
+	int			size_len;
+	int			endian;
+	t_player	player;
+	t_text		*texture;
+	t_map		*mapc;
+	t_keys		keys;
+}	t_game;
+
+typedef struct s_texinfo
+{
+	t_text	*tex;
+	double	step;
+	double	tex_pos;
+	int		tex_x;
+	int		tex_num;
+}	t_texinfo;
+
+int		map_check(t_map *map_parser, char *file);
+int		check_rgb(t_map *map_parser);
+int		check_map_format(t_map *map_parser);
+int		copy_map(t_map *map_parser, int index);
+void	get_max_len(t_map *map_parser);
+char	*expand_and_pad(char *src, int width);
+int		wall_checker(char **arr, int y, int x);
+int		get_start_index(t_map *map_parser, int *start_index);
+char	**test_map_create(char **array, int rows);
+int		count_file_lines(char *file);
+int		is_empty_line(char *line);
+int 	numlen(int n);
+void	free_split(char **split);
+void	ft_free_argus(t_map *map_parser);
+void	clean_game(t_game *game);
+void	raycasting(t_game *game);
+int		init_player(t_game *game, char orientation);
+int		key_press(int keycode, t_game *game);
+int		init_player(t_game *game, char orientation);
+int		rgb_to_int(int rgb[3]);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
+void	init_dda(t_game *game, t_ray *r);
+void	initialize_ray(t_game *game, t_ray *r, int x);
+void	check_hit(t_game *game, t_ray *r);
+void	check_side(t_game *game, t_ray *r);
+void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
+void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y);
+void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t);
+int		game_loop(t_game *game);
+int		key_release(int keycode, t_game *game);
+void	move_left(t_game *game);
+void	move_right(t_game *game);
+void	rotate_left(t_game *game);
+void	rotate_right(t_game *game);
+void	move_forward(t_game *game);
+void	move_backward(t_game *game);
+
+
+
+void    interact_with_door(t_game *game);
+int		check_doors(char **map);
+
+#endif
