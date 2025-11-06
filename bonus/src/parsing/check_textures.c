@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:29:21 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 14:52:23 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ int	check_saved_textures(int textures_num, t_map *map_parser)
 	int	i;
 
 	i = -1;
-	while (++i < 4)
+	while (++i < 5)
 	{
 		if (!map_parser->textures_path[i] || textures_num != 4)
 			return (ft_putstr_fd(TEXTURES_NUMBER_ERROR, 2), 1);
 	}
 	i = -1;
-	while (++i < 4)
+	while (++i < 5)
 	{
 		fd = open(map_parser->textures_path[i], O_RDONLY);
 		if (fd == -1)

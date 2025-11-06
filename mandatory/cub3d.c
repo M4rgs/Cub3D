@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 14:39:20 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/06 14:44:35 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,5 @@ int	main(int ac, char **av)
 	mlx_hook(game.window, 17, 0, clean_game, &game);
 	mlx_loop_hook(game.mlx, game_loop, &game);
 	mlx_loop(game.mlx);
-	ft_free_argus(&map_parser);
 	return (0);
 }

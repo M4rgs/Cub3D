@@ -1,0 +1,14 @@
+NO textures/greystone.xpm
+SO textures/mossy.xpm
+WE textures/colorstone.xpm
+EA textures/redbrick.xpm
+
+F 100,100,100
+C 150,150,255
+
+111111111111
+100000000001
+100011000001
+1000000000E1
+100000000001
+111111111111
