@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 12:37:54 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 13:49:24 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,14 +168,18 @@ typedef struct s_game{
 
 typedef struct s_gun
 {
-	int		i;
-	int		j;
-	int		w;
-	int		h;
-	int		*src;
-	int		*dst;
-	int		bg;
-	int		color;
+	int	w;
+	int	h;
+	int	bg;
+	int	*i_src;
+	int	*i_dst;
+	int	i;
+	int	j;
+	int	color;
+	int	orig_w;
+	int	orig_h;
+	int	src_x;
+	int	src_y;
 }	t_gun;
 
 typedef struct s_texinfo

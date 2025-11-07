@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 12:09:06 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:10:40 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,8 @@ int	init_mlx(t_map *map_parser, t_game *game)
 	game->img = mlx_new_image(game->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
 	game->d_addr = mlx_get_data_addr(game->img, &game->bits_per_pixel,
 			&game->size_len, &game->endian);
-	load_anim(game);
+	if (load_anim(game))
+		clean_game(game);
 	return (0);
 }
 
