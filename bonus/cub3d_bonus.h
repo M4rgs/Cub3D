@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 13:49:24 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 15:30:09 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@
 # define ERROR_MAP_NOT_FOUND "Error\nMap File not found !\n"
 # define EXTANTION_ERROR "Error\nInvalid map extantion '.cub'\n"
 # define RGB_ERROR "Error\nWrong RGB colors format\n"
+# define MAP_TOO_BIG "Error\nMap is too big (for minimap)\n"
 # define TEXTURES_NUMBER_ERROR "Error\nWrong number of textures\n"
 # define TEXTURE_FILE_ERROR "Error\nTexture file not found\n"
 # define RGB_NUM_ERROR "Error\nWrong number of RGB\n"
