@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 14:08:54 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:24:53 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ int	clean_game(t_game *game)
 	while (++i < 5)
 		mlx_destroy_image(game->mlx, game->texture[i].img);
 	i = -1;
-	while (++i < 4)
+	while (++i < 5)
 	{
 		if (game->ani_img[i])
 			mlx_destroy_image(game->mlx, game->ani_img[i]);

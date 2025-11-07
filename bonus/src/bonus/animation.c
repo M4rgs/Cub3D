@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 11:14:18 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 14:07:09 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:27:11 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	check_gun_tex(t_game *game)
 	int	fd;
 
 	i = 0;
-	while (i < 4)
+	while (i < 5)
 	{
 		fd = open(game->ani_path[i], O_RDONLY);
 		if (fd == -1)
@@ -32,11 +32,11 @@ int	check_gun_tex(t_game *game)
 void	handle_frames(t_game *game)
 {
 	game->anim->frame_del++;
-	if (game->anim->frame_del > 5)
+	if (game->anim->frame_del > 8)
 	{
 		game->anim->frame++;
 		game->anim->frame_del = 0;
-		if (game->anim->frame >= 4)
+		if (game->anim->frame >= 5)
 		{
 			game->anim->frame = 0;
 			game->shooting = 0;
@@ -52,10 +52,11 @@ int	load_anim(t_game *game)
 	game->ani_path[1] = "textures/anim/2.xpm";
 	game->ani_path[2] = "textures/anim/3.xpm";
 	game->ani_path[3] = "textures/anim/4.xpm";
+	game->ani_path[4] = "textures/anim/5.xpm";
 	i = 0;
 	if (check_gun_tex(game))
 		return (1);
-	while (i < 4)
+	while (i < 5)
 	{
 		game->ani_img[i] = mlx_xpm_file_to_image(game->mlx,
 				game->ani_path[i], &game->anim->w, &game->anim->h);

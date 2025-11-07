@@ -6,14 +6,14 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:08:10 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:21:20 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
-# include "../mlx/mlx.h"
+# include "/home/tamounir/MLX/mlx.h"
 # include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>
@@ -158,8 +158,8 @@ typedef struct s_game{
 	int			bits_per_pixel;
 	int			size_len;
 	int			endian;
-	char		*ani_path[4];
-	void		*ani_img[4];
+	char		*ani_path[5];
+	void		*ani_img[5];
 	t_anim		*anim;
 	int			shooting;
 	t_player	player;

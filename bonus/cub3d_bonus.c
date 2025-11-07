@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 14:10:40 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:21:10 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	init_struct(t_map *map_parser, t_game *game, t_anim *anim)
 	while (++i < 5)
 		map_parser->textures_path[i] = NULL;
 	i = -1;
-	while (++i < 4)
+	while (++i < 5)
 	{
 		game->ani_path[i] = NULL;
 		game->ani_img[i] = NULL;
