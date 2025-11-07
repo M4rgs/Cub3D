@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 15:30:09 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:08:10 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <string.h>
 # include <fcntl.h>
 # include <math.h>
+# include <ctype.h>
 
 # define SCREEN_WIDTH 1280
 # define SCREEN_HEIGHT 720
@@ -204,6 +205,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		ft_isdigit(int c);
 char	*ft_strtrim(char const *s1, char const *set);
 void	*ft_memset(void *b, int c, size_t len);
+int		ft_isalpha(int c);
 ////////HELPER FUCNTIONS////////
 int		map_check(t_map *map_parser, char *file);
 int		check_rgb(t_map *map_parser);

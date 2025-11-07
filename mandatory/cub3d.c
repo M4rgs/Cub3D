@@ -6,13 +6,13 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 14:44:35 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 16:09:36 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	init_struct(t_map *map_parser)
+void	init_struct(t_map *map_parser, t_game *game)
 {
 	int	i;
 
@@ -22,6 +22,7 @@ void	init_struct(t_map *map_parser)
 	i = -1;
 	map_parser->map_cont = NULL;
 	map_parser->map = NULL;
+	ft_memset(&game->keys, 0, sizeof(t_keys));
 }
 
 int	check_map_arg(int ac, char **av)
@@ -98,8 +99,7 @@ int	main(int ac, char **av)
 
 	if (check_map_arg(ac, av))
 		return (1);
-	game.keys = (t_keys){0, 0, 0, 0, 0, 0, 0};
-	init_struct(&map_parser);
+	init_struct(&map_parser, &game);
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
 	if (init_mlx(&map_parser, &game))
