@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 04:54:03 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:29:21 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 09:35:39 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	how_many_coloms(char *line)
 			cou++;
 		i++;
 	}
-	return cou;
+	return (cou);
 }
 
 int	check_rgp(int *counRgb, char *line, t_map *map_parser, char *cont)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/06 19:42:13 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 09:40:59 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	key_press(int keycode, t_game *game)
 	else if (keycode == KEY_D)
 		game->keys.a = 1;
 	else if (keycode == KEY_E)
-    	interact_with_door(game);
+		interact_with_door(game);
 	else if (keycode == KEY_A)
 		game->keys.d = 1;
 	else if (keycode == RIGHT_ARROW)

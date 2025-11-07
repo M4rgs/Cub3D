@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:09:23 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/06 09:38:28 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:35:36 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,6 @@ void	initialize_ray(t_game *game, t_ray *r, int x)
 
 void	check_hit(t_game *game, t_ray *r)
 {
-	if (!game || !r)
-		return ;
 	r->hit = 0;
 	while (r->hit == 0)
 	{
@@ -82,11 +80,10 @@ void	check_hit(t_game *game, t_ray *r)
 			break ;
 		if (game->mapc->map[r->mapy][r->mapx] == '1' \
 				|| game->mapc->map[r->mapy][r->mapx] == 'D')
-			{
-				r->hit = 1;
-				r->hit_char = game->mapc->map[r->mapy][r->mapx];
-
-			}
+		{
+			r->hit = 1;
+			r->hit_char = game->mapc->map[r->mapy][r->mapx];
+		}
 	}
 }
 

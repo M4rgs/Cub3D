@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 09:20:41 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:37:59 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 09:29:59 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ static int	valid_door_position(char **map, int y, int x)
 		return (1);
 	return (0);
 }
-
 
 int	check_doors(char **map)
 {
@@ -45,15 +44,15 @@ int	check_doors(char **map)
 	return (0);
 }
 
-void interact_with_door(t_game *game)
+void	interact_with_door(t_game *game)
 {
-    int dx = (int)(game->player.posx + game->player.dir_x);
-    int dy = (int)(game->player.posy + game->player.dir_y);
+	int	dx;
+	int	dy;
 
-    char *cell = &game->mapc->map[dy][dx];
-
-    if (*cell == 'D')
-        *cell = 'd';
-    else if (*cell == 'd')
-        *cell = 'D';
+	dx = (int)(game->player.posx + game->player.dir_x);
+	dy = (int)(game->player.posy + game->player.dir_y);
+	if (game->mapc->map[dy][dx] == 'D')
+		game->mapc->map[dy][dx] = 'd';
+	else if (game->mapc->map[dy][dx] == 'd')
+		game->mapc->map[dy][dx] = 'D';
 }

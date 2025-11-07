@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 08:20:56 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:29:21 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:37:23 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t)
 	double	wall_x;
 
 	if (r->hit_char == 'D' || r->hit_char == 'd')
-    	t->tex_num = DOOR;
+		t->tex_num = DOOR;
 	else
 		t->tex_num = get_texture_index(r);
 	t->tex = &game->texture[t->tex_num];
@@ -47,7 +47,7 @@ void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t)
 			+ wall->height / 2) * t->step;
 }
 
-void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y)
+int	put_textures(t_ray *r, t_texinfo *t)
 {
 	int		tex_y;
 	int		color;
@@ -58,5 +58,5 @@ void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y)
 				+ t->tex_x * (t->tex->bits_per_pixel / 8)));
 	if (r->side == 1)
 		color = (color >> 1) & 0x7F7F7F;
-	my_mlx_pixel_put(game, x, y, color);
+	return (color);
 }

@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 19:21:07 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:36:51 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,8 +147,6 @@ typedef struct s_texinfo
 	int		tex_num;
 }	t_texinfo;
 
-
-
 ////////HELPER FUCNTIONS////////
 int		ft_isspace(const char c);
 char	**ft_split(const char *s, char c);
@@ -166,13 +164,14 @@ int		check_rgb(t_map *map_parser);
 int		check_map_format(t_map *map_parser);
 int		copy_map(t_map *map_parser, int index);
 void	get_max_len(t_map *map_parser);
+int		is_invalid_map_char(char c);
 char	*expand_and_pad(char *src, int width);
 int		wall_checker(char **arr, int y, int x);
 int		get_start_index(t_map *map_parser, int *start_index);
 char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 int		is_empty_line(char *line);
-int 	numlen(int n);
+int		numlen(int n);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
 int		clean_game(t_game *game);
@@ -187,7 +186,7 @@ void	initialize_ray(t_game *game, t_ray *r, int x);
 void	check_hit(t_game *game, t_ray *r);
 void	check_side(t_game *game, t_ray *r);
 void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
-void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y);
+int		put_textures(t_ray *r, t_texinfo *t);
 void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t);
 int		game_loop(t_game *game);
 int		key_release(int keycode, t_game *game);

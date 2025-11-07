@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 09:33:52 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 10:33:17 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,7 @@ int	check_map_char(t_map *map_parser)
 		j = 0;
 		while (map_parser->map[i][j])
 		{
-			if (map_parser->map[i][j] != '1' 
-				&& map_parser->map[i][j] != '0'
-				&& map_parser->map[i][j] != 'N'
-				&& map_parser->map[i][j] != 'W'
-				&& map_parser->map[i][j] != 'S'
-				&& map_parser->map[i][j] != 'E'
-				&& map_parser->map[i][j] != 'D'
-				&& !ft_isspace(map_parser->map[i][j]))
+			if (is_invalid_map_char(map_parser->map[i][j]))
 				return (1);
 			j++;
 		}
@@ -47,7 +40,6 @@ int	check_map_char(t_map *map_parser)
 	}
 	return (0);
 }
-
 
 int	new_squere_map(t_map *map_parser, int number_of_rows)
 {

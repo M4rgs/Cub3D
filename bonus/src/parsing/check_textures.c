@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 02:47:53 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 14:52:23 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 09:37:13 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int	check_textures(t_map *map_parser)
 		save_texture(&map_parser->textures_path[EAST], trim, "EA ");
 		free(trim);
 	}
-	save_texture(&map_parser->textures_path[DOOR], "DO textures/dor.xpm", "DO ");
+	save_texture(&map_parser->textures_path[DOOR], DOOR_XPM, "DO ");
 	if (check_saved_textures(j, map_parser))
 		return (1);
 	return (0);

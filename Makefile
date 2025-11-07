@@ -18,6 +18,7 @@ SRCS    = 	mandatory/cub3d.c \
 			 mandatory/src/parsing/clean_game.c \
 			 mandatory/src/utils/parsing_utils1.c \
 			 mandatory/src/utils/parsing_utils2.c \
+			 mandatory/src/utils/parsing_utils3.c \
 			 mandatory/src/utils/helper_functions.c \
 			 mandatory/src/utils/helper_functions2.c \
 			 mandatory/src/utils/ft_split.c \
@@ -25,6 +26,7 @@ SRCS    = 	mandatory/cub3d.c \
 			 mandatory/src/raycasting/raycasting_calcul.c \
 			 mandatory/src/raycasting/game.c \
 			 mandatory/src/raycasting/movements.c \
+			 mandatory/src/raycasting/rotations.c \
 			 mandatory/src/raycasting/raycasting.c \
 			 mandatory/src/get_next_line/get_next_line.c \
 			 mandatory/src/get_next_line/get_next_line_utils.c
@@ -38,6 +40,7 @@ SRCS_BONUS = 	bonus/cub3d_bonus.c \
 			 	bonus/src/parsing/clean_game.c \
 			 	bonus/src/utils/parsing_utils1.c \
 			 	bonus/src/utils/parsing_utils2.c \
+			 	bonus/src/utils/parsing_utils3.c \
 				bonus/src/utils/helper_functions.c \
 			 	bonus/src/utils/helper_functions2.c \
 			 	bonus/src/utils/ft_split.c \
@@ -45,6 +48,7 @@ SRCS_BONUS = 	bonus/cub3d_bonus.c \
 			 	bonus/src/raycasting/raycasting_calcul.c \
 			 	bonus/src/raycasting/game.c \
 			 	bonus/src/raycasting/movements.c \
+			 	bonus/src/raycasting/rotations.c \
 			 	bonus/src/raycasting/raycasting.c \
 			 	bonus/src/bonus/open_doors.c \
 				bonus/src/bonus/mouse_move.c \

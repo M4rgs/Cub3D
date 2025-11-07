@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 19:48:09 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 10:36:56 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CUB3D_H
-# define CUB3D_H
+#ifndef CUB3D_BONUS_H
+# define CUB3D_BONUS_H
 
 # include "../mlx/mlx.h"
 # include "src/get_next_line/get_next_line.h"
@@ -62,6 +62,7 @@
 # define MLX_INIT_ERROR "Error\nMlx initialize faild !\n"
 # define MLX_WINDOW_ERROR "Error\nFailed loading window !\n"
 # define OPEN_DOORS_ERROR "Error\nInvalid door placement!\n"
+# define DOOR_XPM "DO textures/dor.xpm"
 
 typedef struct s_wall
 {
@@ -178,13 +179,14 @@ int		check_rgb(t_map *map_parser);
 int		check_map_format(t_map *map_parser);
 int		copy_map(t_map *map_parser, int index);
 void	get_max_len(t_map *map_parser);
+int		is_invalid_map_char(char c);
 char	*expand_and_pad(char *src, int width);
 int		wall_checker(char **arr, int y, int x);
 int		get_start_index(t_map *map_parser, int *start_index);
 char	**test_map_create(char **array, int rows);
 int		count_file_lines(char *file);
 int		is_empty_line(char *line);
-int 	numlen(int n);
+int		numlen(int n);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
 int		clean_game(t_game *game);
@@ -199,7 +201,7 @@ void	initialize_ray(t_game *game, t_ray *r, int x);
 void	check_hit(t_game *game, t_ray *r);
 void	check_side(t_game *game, t_ray *r);
 void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
-void	put_textures(t_game *game, t_ray *r, t_texinfo *t, int x, int y);
+int		put_textures(t_ray *r, t_texinfo *t);
 void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t);
 int		game_loop(t_game *game);
 int		key_release(int keycode, t_game *game);
@@ -207,10 +209,11 @@ void	move_left(t_game *game);
 void	move_right(t_game *game);
 void	rotate_left(t_game *game);
 void	rotate_right(t_game *game);
+int		is_blocking(char c);
 void	move_forward(t_game *game);
 void	move_backward(t_game *game);
 int		mouse_move(int x, int y, t_game *game);
-void    interact_with_door(t_game *game);
+void	interact_with_door(t_game *game);
 int		check_doors(char **map);
 void	draw_minimap(t_game *game);
 void	draw_minimap_player(t_game *game);
