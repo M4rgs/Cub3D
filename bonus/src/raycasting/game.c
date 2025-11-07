@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/07 09:40:59 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 12:35:34 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,12 @@ int	key_press(int keycode, t_game *game)
 		game->keys.a = 1;
 	else if (keycode == KEY_E)
 		interact_with_door(game);
+	if (keycode == KEY_SPACE && !game->shooting)
+	{
+		game->shooting = 1;
+		game->anim->frame = 0;
+		game->anim->frame_del = 0;
+	}
 	else if (keycode == KEY_A)
 		game->keys.d = 1;
 	else if (keycode == RIGHT_ARROW)
@@ -73,10 +79,13 @@ int	game_loop(t_game *game)
 		rotate_left(game);
 	if (game->keys.right)
 		rotate_right(game);
+	if (game->shooting)
+		handle_frames(game);
 	raycasting(game);
 	draw_minimap(game);
 	draw_minimap_player(game);
 	draw_player_direction(game);
 	mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
+	draw_gun(game);
 	return (0);
 }

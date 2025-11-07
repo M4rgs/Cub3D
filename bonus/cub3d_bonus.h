@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 10:36:56 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/07 12:37:54 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 
 # include <unistd.h>
 # include <stdio.h>
+# include <string.h>
 # include <fcntl.h>
 # include <math.h>
 
@@ -47,6 +48,7 @@
 # define KEY_E 101
 # define KEY_ESC 65307
 # define LEFT_SHIFT  65505
+# define KEY_SPACE 32
 
 # define PARAM_ERROR "Error\nWrong parametres, try < ./Cub3D map.cub>\n"
 # define ERROR_MAP_NOT_FOUND "Error\nMap File not found !\n"
@@ -138,6 +140,13 @@ typedef struct s_text{
 	int		endian;
 }	t_text;
 
+typedef struct s_anim{
+	int	w;
+	int	h;
+	int	frame;
+	int	frame_del;
+}	t_anim;
+
 typedef struct s_game{
 	void		*mlx;
 	char		**map;
@@ -147,11 +156,27 @@ typedef struct s_game{
 	int			bits_per_pixel;
 	int			size_len;
 	int			endian;
+	char		*ani_path[4];
+	void		*ani_img[4];
+	t_anim		*anim;
+	int			shooting;
 	t_player	player;
 	t_text		*texture;
 	t_map		*mapc;
 	t_keys		keys;
 }	t_game;
+
+typedef struct s_gun
+{
+	int		i;
+	int		j;
+	int		w;
+	int		h;
+	int		*src;
+	int		*dst;
+	int		bg;
+	int		color;
+}	t_gun;
 
 typedef struct s_texinfo
 {
@@ -173,6 +198,7 @@ size_t	ft_strlen(const char *s);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		ft_isdigit(int c);
 char	*ft_strtrim(char const *s1, char const *set);
+void	*ft_memset(void *b, int c, size_t len);
 ////////HELPER FUCNTIONS////////
 int		map_check(t_map *map_parser, char *file);
 int		check_rgb(t_map *map_parser);
@@ -218,5 +244,7 @@ int		check_doors(char **map);
 void	draw_minimap(t_game *game);
 void	draw_minimap_player(t_game *game);
 void	draw_player_direction(t_game *game);
-
+int		load_anim(t_game *game);
+void	draw_gun(t_game *game);
+void	handle_frames(t_game *game);
 #endif

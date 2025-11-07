@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 19:42:42 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 12:09:06 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-void	init_struct(t_map *map_parser)
+void	init_struct(t_map *map_parser, t_game *game, t_anim *anim)
 {
 	int	i;
 
@@ -20,8 +20,18 @@ void	init_struct(t_map *map_parser)
 	while (++i < 5)
 		map_parser->textures_path[i] = NULL;
 	i = -1;
+	while (++i < 4)
+	{
+		game->ani_path[i] = NULL;
+		game->ani_img[i] = NULL;
+	}
 	map_parser->map_cont = NULL;
 	map_parser->map = NULL;
+	ft_memset(&game->keys, 0, sizeof(t_keys));
+	game->anim = anim;
+	game->shooting = 0;
+	game->anim->frame = 0;
+	game->anim->frame_del = 0;
 }
 
 int	check_map_arg(int ac, char **av)
@@ -88,6 +98,7 @@ int	init_mlx(t_map *map_parser, t_game *game)
 	game->img = mlx_new_image(game->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
 	game->d_addr = mlx_get_data_addr(game->img, &game->bits_per_pixel,
 			&game->size_len, &game->endian);
+	load_anim(game);
 	return (0);
 }
 
@@ -95,11 +106,11 @@ int	main(int ac, char **av)
 {
 	t_map	map_parser;
 	t_game	game;
+	t_anim	anim;
 
 	if (check_map_arg(ac, av))
 		return (1);
-	game.keys = (t_keys){0, 0, 0, 0, 0, 0, 0, 0};
-	init_struct(&map_parser);
+	init_struct(&map_parser, &game, &anim);
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
 	if (init_mlx(&map_parser, &game))

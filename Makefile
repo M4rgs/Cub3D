@@ -3,7 +3,7 @@ NAME_BONUS = cub3D_bonus
 
 GCC     = cc
 
-CFLAGS  =  -O3 -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS  =  -O3 -Wall -Wextra -Werror -fsanitize=address -g3
 
 MLX_A   = mlx/libmlx.a
 
@@ -53,6 +53,7 @@ SRCS_BONUS = 	bonus/cub3d_bonus.c \
 			 	bonus/src/bonus/open_doors.c \
 				bonus/src/bonus/mouse_move.c \
 				bonus/src/bonus/mini_map.c \
+				bonus/src/bonus/animation.c \
 				bonus/src/get_next_line/get_next_line.c \
 				bonus/src/get_next_line/get_next_line_utils.c 
 
