@@ -110,10 +110,10 @@ int	check_open_wall(char **test_map)
 		while (test_map[i][j])
 		{
 			if ((test_map[i][j] == '0'\
-				|| test_map[i][j] == 'N'\
-				|| test_map[i][j] == 'S'\
-				|| test_map[i][j] == 'N'\
-				|| test_map[i][j] == 'E') \
+					|| test_map[i][j] == 'N'\
+					|| test_map[i][j] == 'S'\
+					|| test_map[i][j] == 'N'\
+					|| test_map[i][j] == 'E') \
 					&& wall_checker(test_map, i, j))
 				return (free_split(test_map), 1);
 			j++;

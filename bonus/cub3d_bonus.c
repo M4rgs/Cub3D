@@ -55,6 +55,7 @@ int	check_map_arg(int ac, char **av)
 	fd = open(av[1], O_RDONLY);
 	if (fd < 0)
 		return (ft_putstr_fd(ERROR_MAP_NOT_FOUND, 2), -1);
+	close(fd);
 	return (0);
 }
 
