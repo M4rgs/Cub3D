@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 00:14:06 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 17:43:35 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 15:33:26 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,6 +145,8 @@ int	check_map_format(t_map *map_parser)
 	test_map = test_map_create(map_parser->map, number_of_rows);
 	if (check_doors(test_map))
 		return (ft_putstr_fd(OPEN_DOORS_ERROR, 2), 1);
+	// if (map_parser->height > 25 || map_parser->width > 40)
+	// 	return (free_split(test_map), ft_putstr_fd(MAP_TOO_BIG, 2), 1);
 	if (check_open_wall(test_map))
 		return (ft_putstr_fd(OPEN_WALLS_ERROR, 2), 1);
 	free_split(test_map);

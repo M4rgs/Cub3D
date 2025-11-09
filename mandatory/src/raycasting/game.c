@@ -29,7 +29,7 @@ int	key_press(int keycode, t_game *game)
 	else if (keycode == LEFT_ARROW)
 		game->keys.right = 1;
 	else if (keycode == KEY_ESC)
-		clean_game(game);
+		clean_game(game, 0);
 	return (0);
 }
 

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 16:19:35 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 16:18:22 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "mlx.h"
+# include "/home/tamounir/MLX/mlx.h"
 # include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>
@@ -176,11 +176,10 @@ int		is_empty_line(char *line);
 int		numlen(int n);
 void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
-int		clean_game(t_game *game);
+int		clean_game(t_game *game, int e);
 void	raycasting(t_game *game);
-int		init_player(t_game *game, char orientation);
 int		key_press(int keycode, t_game *game);
-int		init_player(t_game *game, char orientation);
+void		init_player(t_game *game, char orientation);
 int		rgb_to_int(int rgb[3]);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 void	init_dda(t_game *game, t_ray *r);

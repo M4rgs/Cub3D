@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 16:59:53 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 16:21:10 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,11 @@ void	init_struct(t_map *map_parser, t_game *game, t_anim *anim)
 	game->shooting = 0;
 	game->anim->frame = 0;
 	game->anim->frame_del = 0;
-	game->minimap = NULL;
+	game->mlx = NULL;
+    game->window = NULL;
+    game->img = NULL;
+    game->texture = NULL;
+    game->mapc = NULL;
 }
 
 int	check_map_arg(int ac, char **av)
@@ -65,6 +69,15 @@ int	xpm_init(t_game *game)
 	int	i;
 
 	i = 0;
+	while (i < 4)
+	{
+		game->texture[i].img = NULL;
+		i++;
+	}
+	i = -1;
+	while (++i < 5)
+		game->texture[i].img = NULL;
+	i = 0;
 	while (i < 5)
 	{
 		game->texture[i].img = mlx_xpm_file_to_image(game->mlx,
@@ -93,15 +106,16 @@ int	init_mlx(t_map *map_parser, t_game *game)
 	game->window = mlx_new_window(game->mlx, \
 			SCREEN_WIDTH, SCREEN_HEIGHT, "cub3D");
 	if (!game->window)
-		return (mlx_destroy_display(game->mlx), \
-			ft_putstr_fd(MLX_WINDOW_ERROR, 2), 1);
+		return (ft_putstr_fd(MLX_WINDOW_ERROR, 2), 1);
 	if (xpm_init(game))
 		return (1);
 	game->img = mlx_new_image(game->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
+	if (!game->img)
+		return (1);
 	game->d_addr = mlx_get_data_addr(game->img, &game->bits_per_pixel,
 			&game->size_len, &game->endian);
 	if (load_anim(game))
-		clean_game(game);
+		return (1);
 	return (0);
 }
 
@@ -117,13 +131,12 @@ int	main(int ac, char **av)
 	if (map_check(&map_parser, av[1]))
 		return (ft_free_argus(&map_parser), 1);
 	if (init_mlx(&map_parser, &game))
-		return (ft_free_argus(&map_parser), 1);
-	if (!init_player(&game, map_parser.player_orientation))
-		return (ft_free_argus(&map_parser), 1);
+		clean_game(&game, 1);
+	init_player(&game, map_parser.player_orientation);
 	raycasting(&game);
-	init_minimap(&game);
 	draw_minimap(&game);
 	draw_minimap_player(&game);
+	draw_player_direction(&game);
 	mlx_put_image_to_window(game.mlx, game.window, game.img, 0, 0);
 	mlx_hook(game.window, 2, 1L << 0, key_press, &game);
 	mlx_hook(game.window, 3, 1L << 1, key_release, &game);

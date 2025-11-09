@@ -53,22 +53,48 @@ void	ft_free_argus(t_map *map_parser)
 	free_textures(map_parser);
 }
 
-int	clean_game(t_game *game)
+
+void	destroy_mlx_stuff(t_game *game)
 {
 	int	i;
 
-	i = -1;
-	while (++i < 4)
-		mlx_destroy_image(game->mlx, game->texture[i].img);
-	free(game->texture);
-	game->texture = NULL;
-	mlx_destroy_image(game->mlx, game->img);
-	game->img = NULL;
-	mlx_destroy_window(game->mlx, game->window);
-	game->window = NULL;
-	mlx_destroy_display(game->mlx);
-	free(game->mlx);
-	game->mlx = NULL;
-	ft_free_argus(game->mapc);
-	exit(0);
+	if (game->texture)
+	{
+		i = 0;
+		while (i < 4)
+		{
+			if (game->texture[i].img)
+				mlx_destroy_image(game->mlx, game->texture[i].img);
+			i++;
+		}
+		free(game->texture);
+		game->texture = NULL;
+	}
+	if (game->img)
+	{
+		mlx_destroy_image(game->mlx, game->img);
+		game->img = NULL;
+	}
+	if (game->window)
+	{
+		mlx_destroy_window(game->mlx, game->window);
+		game->window = NULL;
+	}
+}
+
+int clean_game(t_game *game, int e)
+{
+
+	destroy_mlx_stuff(game);
+	if (game->mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+		game->mlx = NULL;
+	}
+	if (game->mapc)
+		ft_free_argus(game->mapc);
+	if (!e)
+		ft_putstr_fd("BYE BYE :D\n", 1);
+    exit(e);
 }

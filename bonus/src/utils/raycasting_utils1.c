@@ -12,10 +12,10 @@
 
 #include "../../cub3d_bonus.h"
 
-static	int	init_player2(t_game *game, char orientation)
+static	void	init_player2(t_game *game, char orientation)
 {
 	if (!game)
-		return (0);
+		return ;
 	if (orientation == 'E')
 	{
 		game->player.dir_x = 1;
@@ -30,13 +30,12 @@ static	int	init_player2(t_game *game, char orientation)
 		game->player.plane_x = 0;
 		game->player.plane_y = -0.66;
 	}
-	return (1);
 }
 
-int	init_player(t_game *game, char orientation)
+void	init_player(t_game *game, char orientation)
 {
 	if (!game || !game->mapc)
-		return (0);
+		return ;
 	game->player.posx = game->mapc->player_x + 0.5;
 	game->player.posy = game->mapc->player_y + 0.5;
 	game->player.move_speed = 0.02;
@@ -56,8 +55,7 @@ int	init_player(t_game *game, char orientation)
 		game->player.plane_y = 0;
 	}
 	else
-		return (init_player2(game, orientation));
-	return (1);
+		init_player2(game, orientation);
 }
 
 int	rgb_to_int(int rgb[3])

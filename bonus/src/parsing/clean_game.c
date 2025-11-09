@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 16:51:39 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/07 16:24:53 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,29 +55,53 @@ void	ft_free_argus(t_map *map_parser)
 	free_textures(map_parser);
 }
 
-int	clean_game(t_game *game)
+void	destroy_mlx_stuff(t_game *game)
 {
 	int	i;
 
-	i = -1;
-	while (++i < 5)
-		mlx_destroy_image(game->mlx, game->texture[i].img);
-	i = -1;
-	while (++i < 5)
+	if (game->texture)
+	{
+		i = 0;
+		while (i < 5)
+		{
+			if (game->texture[i].img)
+				mlx_destroy_image(game->mlx, game->texture[i].img);
+			i++;
+		}
+		free(game->texture);
+		game->texture = NULL;
+	}
+	i = 0;
+	while (i < 5)
 	{
 		if (game->ani_img[i])
 			mlx_destroy_image(game->mlx, game->ani_img[i]);
+		i++;
 	}
-	free(game->texture);
-	game->texture = NULL;
-	mlx_destroy_image(game->mlx, game->img);
-	game->img = NULL;
-	mlx_destroy_window(game->mlx, game->window);
-	game->window = NULL;
-	mlx_destroy_display(game->mlx);
-	free(game->mlx);
-	game->mlx = NULL;
-	free(game->minimap);
-	ft_free_argus(game->mapc);
-	exit(0);
+}
+
+int	clean_game(t_game *game, int e)
+{
+	destroy_mlx_stuff(game);
+	if (game->img)
+	{
+		mlx_destroy_image(game->mlx, game->img);
+		game->img = NULL;
+	}
+	if (game->window)
+	{
+		mlx_destroy_window(game->mlx, game->window);
+		game->window = NULL;
+	}
+	if (game->mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+		game->mlx = NULL;
+	}
+	if (game->mapc)
+		ft_free_argus(game->mapc);
+	if (!e)
+		ft_putstr_fd("BYE BYE :D\n", 1);
+	exit(e);
 }
