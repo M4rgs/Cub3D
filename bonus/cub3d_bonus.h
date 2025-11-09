@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:21:20 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:47:20 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
-# include "/home/tamounir/MLX/mlx.h"
+# include "mlx.h"
 # include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>
@@ -26,7 +26,7 @@
 # define SCREEN_WIDTH 1280
 # define SCREEN_HEIGHT 720
 
-# define SCALE 20
+# define MINIMAP_SIZE 200
 # define MM_PLAYER_SIZE 15
 # define MM_WALL_COLOR        0x000000
 # define MM_FLOOR_COLOR       0xFFFFFF
@@ -55,7 +55,6 @@
 # define ERROR_MAP_NOT_FOUND "Error\nMap File not found !\n"
 # define EXTANTION_ERROR "Error\nInvalid map extantion '.cub'\n"
 # define RGB_ERROR "Error\nWrong RGB colors format\n"
-# define MAP_TOO_BIG "Error\nMap is too big (for minimap)\n"
 # define TEXTURES_NUMBER_ERROR "Error\nWrong number of textures\n"
 # define TEXTURE_FILE_ERROR "Error\nTexture file not found\n"
 # define RGB_NUM_ERROR "Error\nWrong number of RGB\n"
@@ -149,6 +148,13 @@ typedef struct s_anim{
 	int	frame_del;
 }	t_anim;
 
+typedef struct s_minimap
+{
+	int		scale;
+	int		offset_x;
+	int		offset_y;
+}	t_minimap;
+
 typedef struct s_game{
 	void		*mlx;
 	char		**map;
@@ -166,6 +172,7 @@ typedef struct s_game{
 	t_text		*texture;
 	t_map		*mapc;
 	t_keys		keys;
+	t_minimap	*minimap;
 }	t_game;
 
 typedef struct s_gun
@@ -224,8 +231,8 @@ void	free_split(char **split);
 void	ft_free_argus(t_map *map_parser);
 int		clean_game(t_game *game, int e);
 void	raycasting(t_game *game);
-int		key_press(int keycode, t_game *game);
 void	init_player(t_game *game, char orientation);
+int		key_press(int keycode, t_game *game);
 int		rgb_to_int(int rgb[3]);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 void	init_dda(t_game *game, t_ray *r);
@@ -249,8 +256,13 @@ void	interact_with_door(t_game *game);
 int		check_doors(char **map);
 void	draw_minimap(t_game *game);
 void	draw_minimap_player(t_game *game);
-void	draw_player_direction(t_game *game);
 int		load_anim(t_game *game);
 void	draw_gun(t_game *game);
 void	handle_frames(t_game *game);
+void	init_minimap(t_game *game);
+void	draw_minimap_square(t_game *game, int map_x, int map_y, int color);
+void	drawing_check(t_game *game, int x, int y, char c);
+void	draw_minimap_player(t_game *game);
+void	check_before_put(t_game *game, int x, int y, int color);
+
 #endif

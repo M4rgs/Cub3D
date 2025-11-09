@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:18:22 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 22:57:18 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,7 +179,7 @@ void	ft_free_argus(t_map *map_parser);
 int		clean_game(t_game *game, int e);
 void	raycasting(t_game *game);
 int		key_press(int keycode, t_game *game);
-void		init_player(t_game *game, char orientation);
+void	init_player(t_game *game, char orientation);
 int		rgb_to_int(int rgb[3]);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 void	init_dda(t_game *game, t_ray *r);

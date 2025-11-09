@@ -3,7 +3,7 @@ NAME_BONUS = cub3D_bonus
 
 GCC     = cc
 
-CFLAGS  =  -O3 -Wall -Wextra -Werror #-fsanitize=address -g3
+CFLAGS  =  -O3 -Wall -Wextra -Werror -fsanitize=address -g3
 
 MLX_A   = mlx/libmlx.a
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/06 14:39:37 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:51:18 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ void	ft_free_argus(t_map *map_parser)
 	free_textures(map_parser);
 }
 
-
 void	destroy_mlx_stuff(t_game *game)
 {
 	int	i;
@@ -82,9 +81,8 @@ void	destroy_mlx_stuff(t_game *game)
 	}
 }
 
-int clean_game(t_game *game, int e)
+int	clean_game(t_game *game, int e)
 {
-
 	destroy_mlx_stuff(game);
 	if (game->mlx)
 	{
@@ -96,5 +94,5 @@ int clean_game(t_game *game, int e)
 		ft_free_argus(game->mapc);
 	if (!e)
 		ft_putstr_fd("BYE BYE :D\n", 1);
-    exit(e);
+	exit(e);
 }

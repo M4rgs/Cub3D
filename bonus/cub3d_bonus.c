@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:21:10 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:42:57 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ void	init_struct(t_map *map_parser, t_game *game, t_anim *anim)
 	game->anim->frame = 0;
 	game->anim->frame_del = 0;
 	game->mlx = NULL;
-    game->window = NULL;
-    game->img = NULL;
-    game->texture = NULL;
-    game->mapc = NULL;
+	game->window = NULL;
+	game->img = NULL;
+	game->texture = NULL;
+	game->mapc = NULL;
 }
 
 int	check_map_arg(int ac, char **av)
@@ -134,9 +134,9 @@ int	main(int ac, char **av)
 		clean_game(&game, 1);
 	init_player(&game, map_parser.player_orientation);
 	raycasting(&game);
+	init_minimap(&game);
 	draw_minimap(&game);
 	draw_minimap_player(&game);
-	draw_player_direction(&game);
 	mlx_put_image_to_window(game.mlx, game.window, game.img, 0, 0);
 	mlx_hook(game.window, 2, 1L << 0, key_press, &game);
 	mlx_hook(game.window, 3, 1L << 1, key_release, &game);

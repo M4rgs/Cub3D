@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:09:36 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 23:50:04 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,10 @@ void	init_struct(t_map *map_parser, t_game *game)
 	map_parser->map = NULL;
 	ft_memset(&game->keys, 0, sizeof(t_keys));
 	game->mlx = NULL;
-    game->window = NULL;
-    game->img = NULL;
-    game->texture = NULL;
-    game->mapc = NULL;
+	game->window = NULL;
+	game->img = NULL;
+	game->texture = NULL;
+	game->mapc = NULL;
 }
 
 int	check_map_arg(int ac, char **av)
