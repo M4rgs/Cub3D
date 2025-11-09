@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 16:24:53 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 16:51:39 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ int	clean_game(t_game *game)
 	mlx_destroy_display(game->mlx);
 	free(game->mlx);
 	game->mlx = NULL;
+	free(game->minimap);
 	ft_free_argus(game->mapc);
 	exit(0);
 }

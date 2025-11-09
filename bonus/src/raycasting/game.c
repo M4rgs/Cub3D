@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/07 12:35:34 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/09 16:12:50 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,6 @@ int	game_loop(t_game *game)
 	raycasting(game);
 	draw_minimap(game);
 	draw_minimap_player(game);
-	draw_player_direction(game);
 	mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
 	draw_gun(game);
 	return (0);
