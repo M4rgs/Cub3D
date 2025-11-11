@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mouse_move.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 13:44:15 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/11 11:57:04 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/11 12:32:16 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ int	init_minimap(t_game *game)
 	if (!game->minimap)
 		return (1);
 	game->minimap->img = mlx_new_image(game->mlx,
-		MINIWINDOW_SIZE, MINIWINDOW_SIZE);
+			MINIWINDOW_SIZE, MINIWINDOW_SIZE);
 	game->minimap->addr = mlx_get_data_addr(game->minimap->img,
 			&game->minimap->bpp,
-		&game->minimap->line_len, &game->minimap->endian);
+			&game->minimap->line_len, &game->minimap->endian);
 	game->minimap->scale = 20;
 	game->minimap->size = MINIWINDOW_SIZE;
 	return (0);

@@ -1,9 +1,9 @@
 NAME    = cub3D
 NAME_BONUS = cub3D_bonus
 
-GCC     = cc
+CC     = cc
 
-CFLAGS  =  -O3 -Wall -Wextra -Werror -fsanitize=address -g3
+CFLAGS  = -Wall -Wextra -Werror #-fsanitize=address -g3
 
 MLX_A   = mlx/libmlx.a
 
@@ -58,7 +58,7 @@ SRCS_BONUS = 	bonus/cub3d_bonus.c \
 				bonus/src/get_next_line/get_next_line_utils.c 
 
 
-OBJS    = $(SRCS:.c=.o)
+OBJS          = $(SRCS:.c=.o)
 
 OBJS_BONUS    = $(SRCS_BONUS:.c=.o)
 
@@ -68,21 +68,21 @@ all: $(NAME)
 
 
 $(NAME): $(OBJS)
-	$(GCC) $(CFLAGS) $(OBJS) $(MLX_A) $(MLX_FLAGS) -lm -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) $(MLX_A) $(MLX_FLAGS) -lm -o $(NAME)
 
 
 bonus: $(NAME_BONUS)
 
 
 $(NAME_BONUS): $(OBJS_BONUS)
-	$(GCC) $(CFLAGS) $(OBJS_BONUS) $(MLX_A) $(MLX_FLAGS) -lm -o $(NAME_BONUS)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(MLX_A) $(MLX_FLAGS) -lm -o $(NAME_BONUS)
 
 
 mandatory/%.o: mandatory/%.c ${Headers}
-	$(GCC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 bonus/%.o: bonus/%.c ${Headers_BONUS}
-	$(GCC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

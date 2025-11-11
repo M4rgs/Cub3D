@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 01:54:08 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/07 10:37:00 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/11 12:33:29 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	wall_drawing(t_game *game, t_ray r, int x, t_wall *wall)
 				rgb_to_int(game->mapc->ceiling_color));
 		else if (y < wall->enddraw)
 		{
-			text_color = put_textures(&r, &t);
+			text_color = put_textures(&t);
 			my_mlx_pixel_put(game, x, y, text_color);
 		}
 		else

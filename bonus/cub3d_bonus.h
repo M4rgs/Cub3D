@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/10 23:46:56 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/11 12:33:12 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
-# include "mlx.h"
+# include "/home/tamounir/MLX/mlx.h"
 # include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>
@@ -239,7 +239,7 @@ void	initialize_ray(t_game *game, t_ray *r, int x);
 void	check_hit(t_game *game, t_ray *r);
 void	check_side(t_game *game, t_ray *r);
 void	wall_dimensions(t_ray r, int *height, int *startdraw, int *enddraw);
-int		put_textures(t_ray *r, t_texinfo *t);
+int		put_textures(t_texinfo *t);
 void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t);
 int		game_loop(t_game *game);
 int		key_release(int keycode, t_game *game);

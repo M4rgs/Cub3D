@@ -6,7 +6,7 @@
 /*   By: tamounir <tamounir@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 08:20:56 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/07 10:37:23 by tamounir         ###   ########.fr       */
+/*   Updated: 2025/11/11 12:33:05 by tamounir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	init_texture_info(t_game *game, t_ray *r, t_wall *wall, t_texinfo *t)
 			+ wall->height / 2) * t->step;
 }
 
-int	put_textures(t_ray *r, t_texinfo *t)
+int	put_textures(t_texinfo *t)
 {
 	int		tex_y;
 	int		color;
@@ -56,7 +56,5 @@ int	put_textures(t_ray *r, t_texinfo *t)
 	t->tex_pos += t->step;
 	color = *(int *)(t->tex->d_addr + (tex_y * t->tex->size_len
 				+ t->tex_x * (t->tex->bits_per_pixel / 8)));
-	if (r->side == 1)
-		color = (color >> 1) & 0x7F7F7F;
 	return (color);
 }
