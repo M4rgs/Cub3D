@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 10:05:41 by gzafer            #+#    #+#             */
-/*   Updated: 2025/11/09 22:58:48 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/10 22:21:02 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,10 @@ int	game_loop(t_game *game)
 	if (game->shooting)
 		handle_frames(game);
 	raycasting(game);
-	draw_minimap(game);
-	draw_minimap_player(game);
 	mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
+	draw_minimap(game);
+	mlx_put_image_to_window(game->mlx, game->window,
+		game->minimap->img, 20, 20);
 	draw_gun(game);
 	return (0);
 }

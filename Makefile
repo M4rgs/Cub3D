@@ -52,8 +52,8 @@ SRCS_BONUS = 	bonus/cub3d_bonus.c \
 			 	bonus/src/raycasting/raycasting.c \
 			 	bonus/src/bonus/open_doors.c \
 				bonus/src/bonus/mouse_move.c \
-				bonus/src/bonus/mini_map.c \
 				bonus/src/bonus/animation.c \
+				bonus/src/bonus/minimap.c \
 				bonus/src/get_next_line/get_next_line.c \
 				bonus/src/get_next_line/get_next_line_utils.c 
 

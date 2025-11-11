@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:37 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 23:42:57 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/10 20:37:41 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	init_struct(t_map *map_parser, t_game *game, t_anim *anim)
 	game->img = NULL;
 	game->texture = NULL;
 	game->mapc = NULL;
+	game->minimap = NULL;
 }
 
 int	check_map_arg(int ac, char **av)
@@ -133,10 +134,9 @@ int	main(int ac, char **av)
 	if (init_mlx(&map_parser, &game))
 		clean_game(&game, 1);
 	init_player(&game, map_parser.player_orientation);
+	if (init_minimap(&game))
+		clean_game(&game, 1);
 	raycasting(&game);
-	init_minimap(&game);
-	draw_minimap(&game);
-	draw_minimap_player(&game);
 	mlx_put_image_to_window(game.mlx, game.window, game.img, 0, 0);
 	mlx_hook(game.window, 2, 1L << 0, key_press, &game);
 	mlx_hook(game.window, 3, 1L << 1, key_release, &game);

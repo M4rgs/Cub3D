@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 18:37:42 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 23:37:54 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/10 22:19:49 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,11 +83,14 @@ void	destroy_mlx_stuff(t_game *game)
 int	clean_game(t_game *game, int e)
 {
 	destroy_mlx_stuff(game);
-	if (game->img)
+	if (game->minimap)
 	{
-		mlx_destroy_image(game->mlx, game->img);
-		game->img = NULL;
+		if (game->minimap->img)
+			mlx_destroy_image(game->mlx, game->minimap->img);
+		free(game->minimap);
 	}
+	if (game->img)
+		(1) && (mlx_destroy_image(game->mlx, game->img), game->img = NULL);
 	if (game->window)
 	{
 		mlx_destroy_window(game->mlx, game->window);
@@ -101,7 +104,6 @@ int	clean_game(t_game *game, int e)
 	}
 	if (game->mapc)
 		ft_free_argus(game->mapc);
-	free(game->minimap);
 	if (!e)
 		ft_putstr_fd("BYE BYE :D\n", 1);
 	exit(e);

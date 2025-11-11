@@ -6,7 +6,7 @@
 /*   By: gzafer <gzafer@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/26 01:34:35 by tamounir          #+#    #+#             */
-/*   Updated: 2025/11/09 23:47:20 by gzafer           ###   ########.fr       */
+/*   Updated: 2025/11/10 23:46:56 by gzafer           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,6 @@
 
 # define SCREEN_WIDTH 1280
 # define SCREEN_HEIGHT 720
-
-# define MINIMAP_SIZE 200
-# define MM_PLAYER_SIZE 15
-# define MM_WALL_COLOR        0x000000
-# define MM_FLOOR_COLOR       0xFFFFFF
-# define MM_DOOR_CLOSED_COLOR 0x8B4513
-# define MM_DOOR_OPEN_COLOR   0xFFD700
-# define MM_PLAYER_COLOR      0xFF0000
 
 # define NORTH 0
 # define SOUTH 1
@@ -66,6 +58,20 @@
 # define MLX_WINDOW_ERROR "Error\nFailed loading window !\n"
 # define OPEN_DOORS_ERROR "Error\nInvalid door placement!\n"
 # define DOOR_XPM "DO textures/dor.xpm"
+
+# define MINIWINDOW_SIZE 150
+# define MM_PLAYER_SIZE 6
+
+typedef struct s_minimap
+{
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
+	int		size;
+	float	scale;
+}	t_minimap;
 
 typedef struct s_wall
 {
@@ -147,13 +153,6 @@ typedef struct s_anim{
 	int	frame;
 	int	frame_del;
 }	t_anim;
-
-typedef struct s_minimap
-{
-	int		scale;
-	int		offset_x;
-	int		offset_y;
-}	t_minimap;
 
 typedef struct s_game{
 	void		*mlx;
@@ -254,15 +253,10 @@ void	move_backward(t_game *game);
 int		mouse_move(int x, int y, t_game *game);
 void	interact_with_door(t_game *game);
 int		check_doors(char **map);
-void	draw_minimap(t_game *game);
-void	draw_minimap_player(t_game *game);
 int		load_anim(t_game *game);
 void	draw_gun(t_game *game);
 void	handle_frames(t_game *game);
-void	init_minimap(t_game *game);
-void	draw_minimap_square(t_game *game, int map_x, int map_y, int color);
-void	drawing_check(t_game *game, int x, int y, char c);
-void	draw_minimap_player(t_game *game);
-void	check_before_put(t_game *game, int x, int y, int color);
+int		init_minimap(t_game *game);
+void	draw_minimap(t_game *game);
 
 #endif
