@@ -13,7 +13,7 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "/home/tamounir/MLX/mlx.h"
+# include "../mlx/mlx.h"
 # include "src/get_next_line/get_next_line.h"
 
 # include <unistd.h>

@@ -62,9 +62,9 @@ void	draw_minimap_player(t_game *game, int half, int r, int dy)
 		{
 			if (dx * dx + dy * dy <= r * r)
 			{
-				map_x = (half + dx - half) / game->minimap->scale + \
+				map_x = dx / game->minimap->scale + \
 					game->player.posx;
-				map_y = (half + dy - half) / game->minimap->scale + \
+				map_y = dy / game->minimap->scale + \
 					game->player.posy;
 				if (map_x >= 0 && map_y >= 0 && map_x < game->mapc->width
 					&& map_y < game->mapc->height
